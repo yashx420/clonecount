@@ -1,0 +1,2626 @@
+{
+ "version": 1,
+ "about": "Hand-written list of projects that get rebuilt over and over. 'q' is the GitHub repo-name search used for the count. 'names' are match patterns: words must all appear in the repo name; a|b means either word; @ml means any of prediction/detection/classification/...; a leading = means the repo name must be exactly these words once filler words (app, project, react, mern ...) are removed; a leading ~ is a regular expression on the raw name. 'weak' means the name alone does not prove which tutorial it came from. 'generic' entries lose to any more specific match. 'live' entries are counted by the repo's own name at scan time. 'fp' lists the searches used to pick reference repos for the file-structure fingerprint.",
+ "families": {
+  "course-fullstack": {
+   "label": "Full-stack course capstone",
+   "fixes": [
+    "Open your README with what you changed from the course version. If that list is empty, the repo is a typing exercise; say so and unpin it.",
+    "Ship it for one real group (a college club, a PG, a shop near campus) and record what they asked you to change. One real user beats ten features.",
+    "Add tests for the auth and money paths and run them in CI. Course copies almost never have a test folder.",
+    "Load-test one endpoint (k6 or autocannon), find the slowest query, fix it, and put the before and after numbers in the README.",
+    "Keep it deployed. A live URL that still works in six months is rarer than the project itself."
+   ]
+  },
+  "ui-clone": {
+   "label": "Screen clone of a famous product",
+   "fixes": [
+    "A clone of the screens is a CSS exercise. Pick one hard thing the real product does behind the screen (feed ranking, search-as-you-type over a million rows, offline sync, video transcoding) and build that for real.",
+    "Replace the hard-coded JSON with a real data source, and design the loading, empty and error states.",
+    "Measure it on a cheap Android phone: bundle size, time to interactive, Lighthouse. Fix the worst number and show before and after.",
+    "Make it usable without a mouse: keyboard navigation, visible focus, screen-reader labels. Almost no clone does this."
+   ]
+  },
+  "social": {
+   "label": "Social feed app",
+   "fixes": [
+    "Build a feed ranker (recency plus affinity is enough), then evaluate it against plain reverse-chronological.",
+    "Decide between fan-out on write and fan-out on read, and prove your choice with 1 lakh synthetic users.",
+    "Add the unglamorous parts: block, report, rate limits, spam detection.",
+    "Process uploads in a background queue (resize, transcode, strip EXIF) instead of inside the request."
+   ]
+  },
+  "video": {
+   "label": "Video platform",
+   "fixes": [
+    "Transcode uploads to HLS at several bitrates in a job queue (ffmpeg plus BullMQ or similar) and play them adaptively. Serving the raw uploaded file is not streaming.",
+    "Make uploads resumable so a 400 MB file survives hostel Wi-Fi.",
+    "Use cursor pagination and a real search index; show the query plans.",
+    "Count views and likes correctly under concurrency, and make them cheap to read."
+   ]
+  },
+  "marketplace": {
+   "label": "Booking or marketplace app",
+   "fixes": [
+    "Two people, one slot: write a concurrency test that proves only one booking succeeds, then fix whatever it breaks (transactions, unique or exclusion constraints).",
+    "Search by distance with a geospatial index, and cluster the pins on the map.",
+    "Model the order as a state machine (created, paid, confirmed, cancelled, refunded) with idempotent payment webhooks.",
+    "Only let people review something they actually booked, and add abuse controls.",
+    "For ride or food apps: simulate 1,000 moving drivers and match the nearest one in under 100 ms."
+   ]
+  },
+  "fintech": {
+   "label": "Payments or trading app",
+   "fixes": [
+    "Money must never appear or vanish. Fire 1,000 concurrent transfers at the same two accounts and assert the total is unchanged.",
+    "Put an idempotency key on every endpoint that moves money, so a retried request never pays twice.",
+    "Replace the balance column with a double-entry ledger and an audit trail.",
+    "Simulate a bank webhook that arrives late, twice, or never, and write the reconciliation job that cleans up."
+   ]
+  },
+  "crud-starter": {
+   "label": "Starter CRUD app",
+   "fixes": [
+    "Make it sync across devices and handle the conflict when two phones edit the same item offline.",
+    "Make it work with no network: service worker, local store, and an outbox that replays writes.",
+    "Add real auth with rate limiting, and list in the README what you defended against.",
+    "Add import and export in a real format (CSV, ICS, Markdown) so people can leave.",
+    "Or keep it honestly as a learning repo and do not pin it."
+   ]
+  },
+  "api-toy": {
+   "label": "Front end over a free API",
+   "fixes": [
+    "Your API key is in the browser bundle. Put a small backend in front with caching and rate limits.",
+    "Add something the API does not give you. For weather: store forecasts and score them against what actually happened.",
+    "Design the unhappy paths: no network, slow 2G, API down, quota exceeded.",
+    "Point it at data your own city needs instead of the tutorial's default API."
+   ]
+  },
+  "chat": {
+   "label": "Chat app",
+   "fixes": [
+    "Guarantee delivery: message ids, ordering, de-duplication, and read receipts that survive a reconnect.",
+    "Run two server instances behind a load balancer and make them talk (Redis adapter or pub/sub). One process on one port is a demo.",
+    "Kill the network mid-send and show the message still arrives, once.",
+    "Encrypt 1:1 chats end to end with the Web Crypto API, and write down what the server can still see.",
+    "Publish a number: how many concurrent sockets does a 512 MB instance hold?"
+   ]
+  },
+  "ecommerce": {
+   "label": "Online store",
+   "fixes": [
+    "Two buyers, one item left: prove with a concurrency test that exactly one order succeeds.",
+    "Verify payment webhook signatures, make the handler idempotent, and handle 'paid but the webhook never arrived'.",
+    "Search that survives typos and filters over at least 50,000 products (Postgres full-text or trigram, or Meilisearch).",
+    "Orders as a state machine with an audit log, including partial cancellations and refunds.",
+    "GST-correct invoices as PDFs. Dull, real, and nobody does it."
+   ]
+  },
+  "management-system": {
+   "label": "Management system",
+   "fixes": [
+    "Get one real user: your department library, a clinic, the hostel mess. Ship what they need and list what you removed.",
+    "Role-based access with an audit trail: who changed what, and when.",
+    "Reports that export properly (PDF, Excel) in Indian formats: rupees, DD-MM-YYYY, lakh and crore.",
+    "Backups, and a restore you have actually tested.",
+    "Make it survive bad internet: run on a LAN or one machine and sync later."
+   ]
+  },
+  "tabular-ml": {
+   "label": "Prediction on a Kaggle table",
+   "fixes": [
+    "Throw away the Kaggle CSV. Assemble your own data, even 500 rows, and document how. The dataset is the project.",
+    "Report honestly: a held-out test set, cross-validation, confidence intervals, and a dumb baseline (median or majority class) that your model has to beat.",
+    "Hunt for leakage and write down what you found. Most 99% notebooks leak.",
+    "Slice the errors: where is the model wrong, and for whom? Add a calibration plot.",
+    "Ship a small service with input validation and a model card, not a notebook with a Streamlit button."
+   ]
+  },
+  "nlp-classifier": {
+   "label": "Text classifier",
+   "fixes": [
+    "Test on text from a different source and year than you trained on, and report the drop. That drop is your finding.",
+    "Do it for an Indian language or for code-mixed text (Hinglish, Kanglish), where off-the-shelf models are weak.",
+    "Compare against TF-IDF plus logistic regression and say honestly whether the deep model was worth it.",
+    "Read 100 of your model's mistakes, label why each happened, and publish the table.",
+    "Label a few hundred examples yourself and release them."
+   ]
+  },
+  "vision-classifier": {
+   "label": "Image classifier",
+   "fixes": [
+    "Lab datasets do not transfer to the real world. Take 200 photos yourself (phone camera, real lighting), test on them, and report the gap.",
+    "Split by subject (patient, plant, person), not by image, or your test set leaks.",
+    "Run it on a phone: quantise, convert to TFLite or ONNX, and report latency and size on a mid-range Android.",
+    "Show failure cases and Grad-CAM maps. Check the model looks at the object and not the background."
+   ]
+  },
+  "cv-opencv": {
+   "label": "Webcam computer-vision demo",
+   "fixes": [
+    "Measure, do not demo: false accepts and false rejects on at least 20 people you recruited, in bad light, with glasses and masks.",
+    "Try to fool it with a photo on a phone. Add liveness detection and test that too.",
+    "Run it on cheap hardware (Raspberry Pi or an old Android) and report frames per second.",
+    "Store embeddings, not photos; add consent and deletion, and write the policy down.",
+    "Compare the stock pre-trained file everyone uses against one alternative, with numbers."
+   ]
+  },
+  "recommender": {
+   "label": "Recommender system",
+   "fixes": [
+    "Evaluate offline on a time-based split (precision@k, recall@k, coverage) against a 'most popular' baseline.",
+    "Cold start: decide what a brand-new user sees, build it, and evaluate it.",
+    "Use interaction data, not only content similarity over one metadata CSV.",
+    "Make it fast: an approximate-nearest-neighbour index and a measured p95 latency."
+   ]
+  },
+  "timeseries": {
+   "label": "Forecasting",
+   "fixes": [
+    "Use walk-forward validation. Never shuffle a time series.",
+    "Beat the naive baseline (tomorrow equals today). Most LSTM notebooks do not; say so if yours does not.",
+    "Predict returns or changes, not raw levels, and back-test with costs and no look-ahead.",
+    "Forecast something checkable (mandi prices, reservoir levels, AQI), publish forecasts in advance, and score them later in public."
+   ]
+  },
+  "visualizer-game": {
+   "label": "Small game or visualiser",
+   "fixes": [
+    "Add the hard version: an AI that cannot be beaten (minimax with alpha-beta) or online multiplayer that handles lag.",
+    "For visualisers: let people paste their own input, step forwards and backwards, and export a GIF.",
+    "Turn it into a teaching tool for one real class and collect feedback from ten juniors.",
+    "Rewrite the core in WebAssembly or on a canvas and show the frame-rate difference."
+   ]
+  },
+  "blockchain": {
+   "label": "Blockchain app",
+   "fixes": [
+    "Write the threat model: who can cheat, how, and what the chain actually prevents. For voting, coercion and ballot secrecy are the hard parts, not the ledger.",
+    "Test the contracts with unit tests and fuzzing (Foundry or Echidna) and publish a gas report.",
+    "Deploy to a public testnet with verified source and link the address.",
+    "Compare with a plain database plus digital signatures, and say honestly what the chain added."
+   ]
+  },
+  "iot": {
+   "label": "IoT build",
+   "fixes": [
+    "Log real data for two weeks and publish it, failures included: sensor drift, power cuts, Wi-Fi drops.",
+    "Measure power draw and battery life, then add deep sleep and measure again.",
+    "Buffer readings locally when offline and sync later without duplicates.",
+    "Publish a bill of materials in rupees and a wiring diagram so someone else can rebuild it."
+   ]
+  },
+  "chatbot": {
+   "label": "Chatbot or assistant",
+   "fixes": [
+    "Collect 100 real questions from real students, grade the answers, and publish the accuracy.",
+    "Ground every answer in a document and show the source.",
+    "Measure how often it correctly says 'I don't know'.",
+    "Make it handle Kannada, Hindi and Hinglish questions."
+   ]
+  },
+  "genai-wrapper": {
+   "label": "Wrapper around someone else's model",
+   "fixes": [
+    "A text box in front of an API is a UI. Build an evaluation set and report quality on it before and after each change.",
+    "Keep the key on a server, with per-user rate limits and cost tracking.",
+    "Do one thing the bare model cannot: retrieval over a real corpus with citations, tool use, or a small fine-tuned model.",
+    "Run a small open model locally (WebGPU in the browser, or a laptop) and compare cost, speed and quality."
+   ]
+  },
+  "e2e-ml-template": {
+   "label": "End-to-end ML template project",
+   "fixes": [
+    "The scaffold (template.py, src/<package>/components, numbered pipeline stages, research notebooks) belongs to the course, and reviewers recognise it on sight. Keep the idea of a pipeline; restructure around your own problem.",
+    "Swap in a dataset you assembled. A real pipeline survives new data without code edits.",
+    "Add the parts the videos skip: data validation that fails the run, a model registry with metrics, CI that retrains on a sample.",
+    "Report results on a held-out set you collected yourself, with error analysis."
+   ]
+  },
+  "data-analysis": {
+   "label": "Exploratory data analysis",
+   "fixes": [
+    "Ask one question nobody has answered with this data, and lead with the answer, not with twelve charts.",
+    "Use data you collected or cleaned yourself, and document the cleaning.",
+    "Show uncertainty and sample sizes, and one finding that surprised you.",
+    "Package it so others can run it on their own data safely. For chat analysis that means on-device, uploading nothing."
+   ]
+  },
+  "systems-starter": {
+   "label": "Small systems project",
+   "fixes": [
+    "Design for scale and prove it: collision-free ids, caching, rate limiting, and a load test with numbers.",
+    "Add the pipeline behind it: events into a queue, aggregated counts out.",
+    "Handle abuse: malicious input, expiry, quotas.",
+    "Write a design note with the trade-offs you rejected."
+   ]
+  }
+ },
+ "projects": [
+  {
+   "id": "studynotion",
+   "title": "StudyNotion",
+   "kind": "course",
+   "q": "studynotion",
+   "names": ["studynotion", "study notion"],
+   "origin": "the capstone of Love Babbar's web development course",
+   "family": "course-fullstack",
+   "fp": ["studynotion"],
+   "tips": [
+    "Make the Razorpay flow bullet-proof: verify signatures on the server, make the webhook idempotent, and handle 'paid but enrolment failed' with a test that proves it.",
+    "Add resumable uploads and HLS at several bitrates so lectures play on hostel Wi-Fi.",
+    "Add course search with typo tolerance and measure it on 10,000 courses.",
+    "Build something real ed-tech needs that the course skips: auto-graded quizzes, certificates with a public verification URL, or instructor payouts."
+   ]
+  },
+  {
+   "id": "devtinder",
+   "title": "DevTinder",
+   "kind": "course",
+   "q": "devtinder",
+   "names": ["devtinder", "dev tinder"],
+   "origin": "the project built in Akshay Saini's Namaste Node.js",
+   "family": "course-fullstack",
+   "fp": ["devtinder"],
+   "tips": [
+    "A feed query that excludes everyone you have already swiped on slows down as users grow. Measure yours at 1 lakh users, then fix it (precomputed candidates, a bloom filter, or a ranking step).",
+    "Add block and report, rate limits on connection requests, and basic spam detection.",
+    "Chat that keeps message order and has delivery and read receipts that survive a reconnect.",
+    "Match on something real (skills read from GitHub repos, overlapping hours) and measure whether matched people actually reply."
+   ]
+  },
+  {
+   "id": "netflix-gpt",
+   "title": "NetflixGPT",
+   "kind": "course",
+   "q": "netflix gpt",
+   "names": ["netflixgpt", "netflix gpt"],
+   "origin": "the project built in Akshay Saini's Namaste React",
+   "family": "genai-wrapper",
+   "fp": ["netflix gpt", "netflixgpt"],
+   "tips": [
+    "Move the model key behind your own backend with per-user rate limits. Never ship it in the bundle.",
+    "Write 50 test searches ('funny Kannada films from the 90s') and score the results before and after every prompt change.",
+    "Add a real retrieval step over a film catalogue (embeddings plus filters) instead of asking the model to recall titles.",
+    "Cache answers and report the cost per search."
+   ]
+  },
+  {
+   "id": "namaste-food",
+   "title": "Namaste React food-ordering app",
+   "kind": "course",
+   "q": "namaste react",
+   "names": ["namaste react", "food villa", "namaste food"],
+   "origin": "the food-ordering app built in Akshay Saini's Namaste React",
+   "family": "marketplace",
+   "fp": ["namaste react"],
+   "tips": [
+    "It leans on someone else's unofficial API, which breaks often. Build your own restaurant and menu backend with seed data and an admin panel.",
+    "Take the cart through checkout and order tracking as a state machine, with tests.",
+    "Virtualise the long lists, lazy-load the images, and measure on a low-end phone."
+   ]
+  },
+  {
+   "id": "wanderlust",
+   "title": "Wanderlust",
+   "kind": "course",
+   "weak": true,
+   "q": "wanderlust",
+   "names": ["wanderlust"],
+   "origin": "the Airbnb-style major project in Apna College's Delta course",
+   "family": "marketplace",
+   "fp": ["wanderlust major project", "wanderlust airbnb", "wanderlust delta", "wanderlust apna college"],
+   "tips": [
+    "Add real bookings: an overlap constraint on dates and a concurrency test showing two guests cannot take the same nights.",
+    "Search by distance with a 2dsphere index and cluster the map pins.",
+    "Availability calendars, weekend and festival pricing, and a cancellation and refund policy.",
+    "Add an API and tests alongside the server-rendered pages."
+   ]
+  },
+  {
+   "id": "zerodha-clone",
+   "title": "Zerodha clone",
+   "kind": "course",
+   "q": "zerodha clone",
+   "names": ["zerodha"],
+   "origin": "a MERN project from Apna College's Delta course",
+   "family": "fintech",
+   "fp": ["zerodha clone"],
+   "tips": [
+    "Build a real matching engine: limit and market orders, price-time priority, partial fills, and a replayable event log.",
+    "Stream prices over WebSockets from a simulator you wrote; handle reconnects and back-pressure.",
+    "Holdings and P&L must reconcile to the order log. Write that check and run it in CI."
+   ],
+   "weak": true
+  },
+  {
+   "id": "inotebook",
+   "title": "iNotebook",
+   "kind": "course",
+   "q": "inotebook",
+   "names": ["inotebook", "i notebook"],
+   "origin": "a practice app from CodeWithHarry's React course",
+   "family": "crud-starter",
+   "fp": ["inotebook"],
+   "tips": [
+    "This is the course's practice app and reviewers have seen thousands. Keep it as a learning repo, say so in the README, and do not pin it.",
+    "If you want to keep going: offline sync with conflict resolution, end-to-end encrypted notes, and full-text search."
+   ]
+  },
+  {
+   "id": "textutils",
+   "title": "TextUtils",
+   "kind": "course",
+   "q": "textutils",
+   "names": ["textutils", "text utils"],
+   "origin": "a practice app from CodeWithHarry's React course",
+   "family": "crud-starter",
+   "fp": ["textutils"],
+   "tips": [
+    "TextUtils is a two-hour exercise. Keep it as a learning repo and do not pin it.",
+    "If you like text tools, build one hard one: a Kannada or Hindi transliterator, a diff viewer, or a readability scorer for Indian English."
+   ]
+  },
+  {
+   "id": "newsmonkey",
+   "title": "NewsMonkey",
+   "kind": "course",
+   "q": "newsmonkey",
+   "names": ["newsmonkey", "news monkey"],
+   "origin": "a practice app from CodeWithHarry's React course",
+   "family": "api-toy",
+   "fp": ["newsmonkey"],
+   "tips": [
+    "NewsAPI's free plan only answers requests from localhost, so most deployed copies show nothing. Put your own caching backend in front, or read RSS feeds from Indian papers instead.",
+    "Add something of yours: de-duplicate the same story across papers, or track how a headline changes over a day."
+   ]
+  },
+  {
+   "id": "get-me-a-chai",
+   "title": "Get Me A Chai",
+   "kind": "course",
+   "q": "get me a chai",
+   "names": ["get me a chai", "getmeachai", "get me chai"],
+   "origin": "the Next.js project in CodeWithHarry's Sigma web development course",
+   "family": "fintech",
+   "fp": ["get me a chai"],
+   "tips": [
+    "Verify Razorpay signatures on the server, make webhooks idempotent, and reconcile payouts.",
+    "Give creators something real: supporter analytics, recurring memberships, or payout statements."
+   ]
+  },
+  {
+   "id": "passop",
+   "title": "PassOP password manager",
+   "kind": "course",
+   "q": "passop",
+   "names": ["passop", "pass op"],
+   "origin": "the password manager built in CodeWithHarry's Sigma web development course",
+   "family": "crud-starter",
+   "fp": ["passop"],
+   "tips": [
+    "Encrypt in the browser with a key derived from the master password (Web Crypto with PBKDF2 or Argon2) so the server never sees plaintext.",
+    "Write the threat model: what happens if the database leaks? If the laptop is stolen while unlocked?",
+    "Add a browser extension that fills forms, with phishing-resistant domain matching."
+   ]
+  },
+  {
+   "id": "videotube",
+   "title": "VideoTube (chai-backend)",
+   "kind": "course",
+   "q": "videotube",
+   "names": ["videotube", "video tube", "chai backend", "chai aur backend", "youtube backend"],
+   "origin": "the backend project from Hitesh Choudhary's Chai aur Backend series",
+   "family": "video",
+   "fp": ["chai backend", "videotube"],
+   "tips": [
+    "Publish the API properly: an OpenAPI spec, integration tests in CI, and a front end or a Postman collection that works.",
+    "Replace offset pagination with cursors and show the query plans for the aggregation pipelines."
+   ]
+  },
+  {
+   "id": "megablog",
+   "title": "MegaBlog",
+   "kind": "course",
+   "q": "megablog",
+   "names": ["megablog", "mega blog", "12megablog"],
+   "origin": "the Appwrite blog from Hitesh Choudhary's Chai aur React series",
+   "family": "crud-starter",
+   "fp": ["megablog"],
+   "tips": [
+    "Appwrite does the backend for you. Write your own for one piece (auth or posts) so you can explain it in an interview.",
+    "Add drafts with autosave, image optimisation, server rendering for SEO, and an RSS feed."
+   ]
+  },
+  {
+   "id": "paytm-clone",
+   "title": "Paytm clone",
+   "kind": "course",
+   "q": "paytm clone",
+   "names": ["paytm"],
+   "origin": "a wallet project from Harkirat Singh's 100xDevs cohort",
+   "family": "fintech",
+   "fp": ["paytm clone", "paytm"],
+   "weak": true
+  },
+  {
+   "id": "medium-clone",
+   "title": "Medium clone",
+   "kind": "course",
+   "q": "medium clone",
+   "names": ["medium clone", "medium blog", "=medium"],
+   "origin": "the blogging project from Harkirat Singh's 100xDevs cohort",
+   "family": "crud-starter",
+   "fp": ["medium clone"],
+   "tips": [
+    "Add a real editor (rich text, images, drafts, autosave) and server rendering for SEO.",
+    "Rank the feed and add full-text search; measure both.",
+    "Publish numbers: cold-start latency at the edge and p95 for the feed."
+   ],
+   "weak": true
+  },
+  {
+   "id": "prescripto",
+   "title": "Prescripto",
+   "kind": "course",
+   "q": "prescripto",
+   "names": ["prescripto"],
+   "origin": "GreatStack's doctor-appointment tutorial",
+   "family": "marketplace",
+   "fp": ["prescripto"],
+   "tips": [
+    "Two patients, one slot: prove with a concurrency test that only one booking succeeds.",
+    "Reminders by SMS, WhatsApp or email through a job queue, with reschedule and no-show rules.",
+    "A doctor's calendar with leave and clinic hours, exportable as ICS.",
+    "Treat medical data like medical data: access logs, role-based access, deletion."
+   ]
+  },
+  {
+   "id": "forever",
+   "title": "Forever (e-commerce)",
+   "kind": "course",
+   "weak": true,
+   "q": "forever ecommerce",
+   "names": ["forever ecommerce", "forever mern", "forever full stack", "forever fullstack", "=forever"],
+   "origin": "GreatStack's e-commerce tutorial",
+   "family": "ecommerce",
+   "fp": ["forever ecommerce", "forever mern", "forever full stack"]
+  },
+  {
+   "id": "food-del",
+   "title": "Tomato food delivery (food-del)",
+   "kind": "course",
+   "nocount": true,
+   "q": "food del",
+   "names": ["~^food[-_ ]?del([-_ ]|$)", "=tomato", "tomato food"],
+   "origin": "GreatStack's food-delivery tutorial",
+   "family": "marketplace",
+   "fp": ["food del"]
+  },
+  {
+   "id": "imagify",
+   "title": "Imagify",
+   "kind": "course",
+   "q": "imagify",
+   "names": ["imagify"],
+   "origin": "GreatStack's text-to-image SaaS tutorial",
+   "family": "genai-wrapper",
+   "fp": ["imagify"]
+  },
+  {
+   "id": "talk-a-tive",
+   "title": "Talk-A-Tive",
+   "kind": "course",
+   "q": "talk a tive",
+   "names": ["talk a tive", "talkative"],
+   "origin": "the MERN chat app from Piyush Agarwal's (RoadsideCoder) tutorial",
+   "family": "chat",
+   "fp": ["talk a tive"]
+  },
+  {
+   "id": "mern-estate",
+   "title": "MERN Estate",
+   "kind": "course",
+   "q": "mern estate",
+   "names": ["mern estate"],
+   "origin": "Sahand Ghavidel's real-estate tutorial",
+   "family": "marketplace",
+   "fp": ["mern estate"]
+  },
+  {
+   "id": "promptopia",
+   "title": "Promptopia",
+   "kind": "course",
+   "q": "promptopia",
+   "names": ["promptopia"],
+   "origin": "JavaScript Mastery's Next.js tutorial",
+   "family": "crud-starter",
+   "fp": ["promptopia"]
+  },
+  {
+   "id": "sociopedia",
+   "title": "Sociopedia",
+   "kind": "course",
+   "q": "sociopedia",
+   "names": ["sociopedia"],
+   "origin": "EdRoh's MERN social-media tutorial",
+   "family": "social",
+   "fp": ["sociopedia"]
+  },
+  {
+   "id": "chicken-disease",
+   "template": true,
+   "title": "Chicken Disease Classification",
+   "kind": "course",
+   "q": "chicken disease classification",
+   "names": ["chicken disease"],
+   "origin": "DSwithBappy's end-to-end deep-learning project (also on Krish Naik's channel)",
+   "family": "e2e-ml-template",
+   "fp": ["chicken disease classification"],
+   "tips": ["The dataset is one small Kaggle set of images. Test on photos from an actual poultry farm and report the gap."]
+  },
+  {
+   "id": "kidney-disease",
+   "template": true,
+   "title": "Kidney Disease Classification",
+   "kind": "course",
+   "q": "kidney disease classification",
+   "names": ["kidney disease"],
+   "origin": "DSwithBappy's end-to-end MLflow and DVC project",
+   "family": "e2e-ml-template",
+   "fp": ["kidney disease classification"]
+  },
+  {
+   "id": "text-summarizer-project",
+   "template": true,
+   "title": "Text Summarizer Project",
+   "kind": "course",
+   "weak": true,
+   "q": "text summarizer project",
+   "names": ["text summarizer project", "end to end text summarizer"],
+   "origin": "the end-to-end NLP project from DSwithBappy and Krish Naik",
+   "family": "e2e-ml-template",
+   "fp": ["text summarizer project"]
+  },
+  {
+   "id": "medical-chatbot",
+   "title": "Medical chatbot",
+   "kind": "course",
+   "weak": true,
+   "q": "medical chatbot",
+   "names": ["medical chatbot", "medical chat bot", "medibot"],
+   "origin": "DSwithBappy's generative-AI medical chatbot tutorial",
+   "family": "chatbot",
+   "fp": ["end to end medical chatbot", "medical chatbot generative ai"],
+   "tips": [
+    "A chatbot that answers medical questions from one PDF textbook needs an evaluation more than it needs a UI. Write 100 questions with reference answers and grade it.",
+    "Show the source passage for every answer and refuse when retrieval finds nothing."
+   ]
+  },
+  {
+   "id": "mlproject",
+   "title": "Student performance (mlproject)",
+   "kind": "course",
+   "q": "mlproject",
+   "names": ["~^mlproject$", "student performance indicator"],
+   "origin": "Krish Naik's end-to-end ML project series",
+   "family": "e2e-ml-template",
+   "fp": ["mlproject"],
+   "weak": true
+  },
+  {
+   "id": "movie-recommender",
+   "title": "Movie recommender",
+   "kind": "course",
+   "weak": true,
+   "q": "movie recommender system",
+   "names": ["movie recommender", "movie recommendation", "movies recommender", "movie recommend"],
+   "origin": "the TMDB 5000 recommender from CampusX's project series",
+   "family": "recommender",
+   "fp": ["movie recommender system"],
+   "tips": [
+    "Everyone uses the same TMDB 5000 CSV and the same cosine-similarity pickle. Use real interaction data (MovieLens), or build for Kannada and other Indian cinema where metadata is thin."
+   ]
+  },
+  {
+   "id": "book-recommender",
+   "title": "Book recommender",
+   "kind": "course",
+   "weak": true,
+   "q": "book recommender system",
+   "names": ["book recommender", "book recommendation", "books recommender"],
+   "origin": "the collaborative-filtering recommender from CampusX's project series",
+   "family": "recommender",
+   "fp": ["book recommender system"]
+  },
+  {
+   "id": "laptop-price",
+   "title": "Laptop price predictor",
+   "kind": "course",
+   "weak": true,
+   "q": "laptop price predictor",
+   "names": ["laptop price"],
+   "origin": "the laptop price project from CampusX's project series",
+   "family": "tabular-ml",
+   "fp": ["laptop price predictor"]
+  },
+  {
+   "id": "ipl-win",
+   "title": "IPL win probability predictor",
+   "kind": "course",
+   "weak": true,
+   "q": "ipl win",
+   "names": ["ipl win", "ipl winner", "ipl predictor", "ipl prediction", "ipl match prediction"],
+   "origin": "the IPL win-probability project from CampusX's project series",
+   "family": "tabular-ml",
+   "fp": ["ipl win probability", "ipl win predictor"],
+   "tips": ["Split by season, not at random, and compare against a plain required-run-rate baseline with a calibration plot."]
+  },
+  {
+   "id": "sms-spam",
+   "title": "SMS spam classifier",
+   "kind": "course",
+   "weak": true,
+   "q": "sms spam",
+   "names": ["sms spam", "spam sms"],
+   "origin": "the SMS spam project from CampusX's project series",
+   "family": "nlp-classifier",
+   "fp": ["sms spam classifier"],
+   "tips": [
+    "The usual corpus is a decade-old English SMS collection. Test on Indian spam (loan offers, KYC scams, Hinglish) and report what breaks."
+   ]
+  },
+  {
+   "id": "whatsapp-chat-analysis",
+   "title": "WhatsApp chat analyser",
+   "kind": "course",
+   "weak": true,
+   "q": "whatsapp chat",
+   "names": ["whatsapp chat", "whatsapp analysis", "whatsapp analyzer", "chat analysis"],
+   "origin": "the WhatsApp chat analysis project from CampusX's project series",
+   "family": "data-analysis",
+   "fp": ["whatsapp chat analysis", "whatsapp chat analyzer"],
+   "tips": ["Handle every export format (12 and 24 hour, Android and iOS, other languages) and run fully on-device."]
+  },
+  {
+   "id": "olympics-analysis",
+   "title": "Olympics data analysis",
+   "kind": "course",
+   "weak": true,
+   "q": "olympics analysis",
+   "names": ["olympics analysis", "olympic analysis", "olympics data", "olympic data"],
+   "origin": "the Olympics analysis project from CampusX's project series",
+   "family": "data-analysis",
+   "fp": ["olympics analysis", "olympics data analysis"]
+  },
+  {
+   "id": "bengaluru-house-price",
+   "title": "Bengaluru house price prediction",
+   "kind": "course",
+   "weak": true,
+   "q": "bangalore house price",
+   "names": [
+    "bangalore|bengaluru|banglore house|home|housing|property price|prices",
+    "bangalore|bengaluru|banglore house|home prediction",
+    "real estate price prediction",
+    "=bhp"
+   ],
+   "origin": "codebasics' real-estate price prediction project",
+   "family": "tabular-ml",
+   "fp": ["bangalore house price prediction", "bangalore home prices", "bengaluru house price"],
+   "tips": [
+    "The Kaggle CSV is years old. Collect current listings for one locality, compare old and new prices, and report how badly the old model does."
+   ]
+  },
+  {
+   "id": "potato-disease",
+   "title": "Potato disease classification",
+   "kind": "course",
+   "weak": true,
+   "q": "potato disease",
+   "names": ["potato disease", "potato leaf"],
+   "origin": "codebasics' end-to-end deep-learning project",
+   "family": "vision-classifier",
+   "fp": ["potato disease classification"]
+  },
+  {
+   "id": "sports-celebrity",
+   "title": "Sports celebrity classifier",
+   "kind": "course",
+   "weak": true,
+   "q": "sports celebrity",
+   "names": [
+    "sports celebrity",
+    "sports person classifier",
+    "sports person classification",
+    "celebrity face recognition",
+    "celebrity classifier"
+   ],
+   "origin": "codebasics' image classification project",
+   "family": "vision-classifier",
+   "fp": ["sports celebrity image classification", "sports person classifier"]
+  },
+  {
+   "id": "fake-news",
+   "title": "Fake news detection",
+   "kind": "classic",
+   "q": "fake news detection",
+   "names": ["fake news"],
+   "family": "nlp-classifier"
+  },
+  {
+   "id": "sentiment",
+   "title": "Sentiment analysis",
+   "kind": "classic",
+   "q": "sentiment analysis",
+   "names": ["sentiment analysis", "sentiment classification", "=sentiment", "twitter sentiment", "tweet sentiment"],
+   "family": "nlp-classifier"
+  },
+  {
+   "id": "spam",
+   "title": "Email spam detection",
+   "kind": "classic",
+   "q": "spam detection",
+   "names": ["spam detection", "spam classification", "spam filter", "email spam", "spam mail", "spam ham"],
+   "family": "nlp-classifier"
+  },
+  {
+   "id": "resume-parser",
+   "title": "Resume parser or screener",
+   "kind": "classic",
+   "q": "resume parser",
+   "names": [
+    "resume parser",
+    "resume screening",
+    "resume analysis",
+    "resume ranker",
+    "resume scanner",
+    "resume classification",
+    "resume matcher",
+    "ats resume"
+   ],
+   "family": "nlp-classifier"
+  },
+  {
+   "id": "text-summarization",
+   "title": "Text summariser",
+   "kind": "classic",
+   "q": "text summarization",
+   "names": ["text summarizer", "text summarization", "summarizer", "summarization"],
+   "family": "genai-wrapper"
+  },
+  {
+   "id": "language-translator",
+   "title": "Language translator",
+   "kind": "classic",
+   "q": "language translator",
+   "names": ["language translator", "language translation", "=translator"],
+   "family": "genai-wrapper"
+  },
+  {
+   "id": "phishing",
+   "title": "Phishing website detection",
+   "kind": "classic",
+   "q": "phishing detection",
+   "names": ["phishing"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "face-attendance",
+   "title": "Face recognition attendance",
+   "kind": "classic",
+   "q": "face recognition attendance",
+   "names": ["face|facial attendance", "face|facial recognition attendance", "smart attendance"],
+   "family": "cv-opencv"
+  },
+  {
+   "id": "face-recognition",
+   "title": "Face recognition demo",
+   "kind": "classic",
+   "q": "face recognition",
+   "names": ["face|facial recognition", "face|facial detection", "=face"],
+   "family": "cv-opencv"
+  },
+  {
+   "id": "drowsiness",
+   "title": "Driver drowsiness detection",
+   "kind": "classic",
+   "q": "drowsiness detection",
+   "names": ["drowsiness", "drowsy"],
+   "family": "cv-opencv"
+  },
+  {
+   "id": "number-plate",
+   "title": "Number plate recognition",
+   "kind": "classic",
+   "q": "number plate recognition",
+   "names": ["number|license|licence plate", "=anpr", "=alpr"],
+   "family": "cv-opencv"
+  },
+  {
+   "id": "lane-detection",
+   "title": "Lane detection",
+   "kind": "classic",
+   "q": "lane detection",
+   "names": ["lane detection", "lane line"],
+   "family": "cv-opencv"
+  },
+  {
+   "id": "virtual-mouse",
+   "title": "Hand-gesture control (virtual mouse)",
+   "kind": "classic",
+   "q": "virtual mouse",
+   "names": ["virtual mouse", "gesture mouse", "hand gesture", "gesture control", "gesture recognition"],
+   "family": "cv-opencv"
+  },
+  {
+   "id": "face-mask",
+   "title": "Face mask detection",
+   "kind": "classic",
+   "q": "face mask detection",
+   "names": ["face mask", "mask detection"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "object-detection",
+   "title": "Object detection demo",
+   "kind": "classic",
+   "q": "object detection",
+   "names": ["object detection", "=yolo", "yolo detection"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "plant-disease",
+   "title": "Plant disease detection",
+   "kind": "classic",
+   "q": "plant disease detection",
+   "names": ["plant|leaf|crop|tomato disease"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "sign-language",
+   "title": "Sign language detection",
+   "kind": "classic",
+   "q": "sign language detection",
+   "names": ["sign language"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "emotion",
+   "title": "Facial emotion detection",
+   "kind": "classic",
+   "q": "emotion detection",
+   "names": ["emotion detection", "emotion recognition", "emotion classification", "facial expression", "facial emotion"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "digit",
+   "title": "Handwritten digit recognition",
+   "kind": "classic",
+   "q": "digit recognition",
+   "names": ["digit recognition", "digit classification", "handwritten digit", "=mnist", "mnist classification", "mnist digit"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "traffic-sign",
+   "title": "Traffic sign recognition",
+   "kind": "classic",
+   "q": "traffic sign recognition",
+   "names": ["traffic sign"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "brain-tumor",
+   "title": "Brain tumour detection",
+   "kind": "classic",
+   "q": "brain tumor detection",
+   "names": ["brain tumor", "brain tumour"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "pneumonia",
+   "title": "Pneumonia detection from X-rays",
+   "kind": "classic",
+   "q": "pneumonia detection",
+   "names": ["pneumonia"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "skin-cancer",
+   "title": "Skin cancer or skin disease detection",
+   "kind": "classic",
+   "q": "skin cancer detection",
+   "names": ["skin cancer", "skin disease", "skin lesion"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "deepfake",
+   "title": "Deepfake detection",
+   "kind": "classic",
+   "q": "deepfake detection",
+   "names": ["deepfake", "deep fake"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "image-caption",
+   "title": "Image caption generator",
+   "kind": "classic",
+   "q": "image caption generator",
+   "names": ["image caption", "image captioning", "caption generator"],
+   "family": "vision-classifier"
+  },
+  {
+   "id": "house-price",
+   "title": "House price prediction",
+   "kind": "classic",
+   "q": "house price prediction",
+   "names": ["house|home|housing price", "house|home|housing prices", "house|home|housing prediction"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "heart-disease",
+   "title": "Heart disease prediction",
+   "kind": "classic",
+   "q": "heart disease prediction",
+   "names": ["heart disease", "heart attack", "heart failure"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "diabetes",
+   "title": "Diabetes prediction",
+   "kind": "classic",
+   "q": "diabetes prediction",
+   "names": ["diabetes|diabetic @ml", "=diabetes", "=diabetic"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "breast-cancer",
+   "title": "Breast cancer prediction",
+   "kind": "classic",
+   "q": "breast cancer prediction",
+   "names": ["breast cancer"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "parkinsons",
+   "title": "Parkinson's disease prediction",
+   "kind": "classic",
+   "q": "parkinson disease",
+   "names": ["parkinson", "parkinsons"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "disease-prediction",
+   "title": "Disease prediction from symptoms",
+   "kind": "classic",
+   "q": "disease prediction",
+   "names": ["disease prediction", "multiple disease", "disease predictor"],
+   "family": "tabular-ml",
+   "generic": true
+  },
+  {
+   "id": "credit-card-fraud",
+   "title": "Credit card fraud detection",
+   "kind": "classic",
+   "q": "credit card fraud detection",
+   "names": ["credit card fraud", "fraud detection"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "loan",
+   "title": "Loan approval prediction",
+   "kind": "classic",
+   "q": "loan prediction",
+   "names": ["loan prediction", "loan approval", "loan eligibility", "loan default", "loan status"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "student-performance",
+   "title": "Student performance prediction",
+   "kind": "classic",
+   "q": "student performance prediction",
+   "names": ["student performance", "student marks prediction", "student grade prediction"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "churn",
+   "title": "Customer churn prediction",
+   "kind": "classic",
+   "q": "customer churn prediction",
+   "names": ["churn"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "car-price",
+   "title": "Car price prediction",
+   "kind": "classic",
+   "q": "car price prediction",
+   "names": ["car price"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "flight-price",
+   "title": "Flight fare prediction",
+   "kind": "classic",
+   "q": "flight price prediction",
+   "names": ["flight price", "flight fare"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "crop-recommendation",
+   "title": "Crop recommendation or yield prediction",
+   "kind": "classic",
+   "q": "crop recommendation",
+   "names": ["crop recommendation", "crop yield", "crop prediction"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "big-mart",
+   "title": "Big Mart sales prediction",
+   "kind": "classic",
+   "q": "big mart sales",
+   "names": ["big mart", "bigmart"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "wine-quality",
+   "title": "Wine quality prediction",
+   "kind": "classic",
+   "q": "wine quality prediction",
+   "names": ["wine quality"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "customer-segmentation",
+   "title": "Customer segmentation",
+   "kind": "classic",
+   "q": "customer segmentation",
+   "names": ["customer segmentation"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "titanic",
+   "title": "Titanic survival prediction",
+   "kind": "classic",
+   "q": "titanic",
+   "names": ["titanic"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "iris",
+   "title": "Iris classification",
+   "kind": "classic",
+   "q": "iris classification",
+   "names": ["iris classification", "iris flower", "iris dataset", "=iris"],
+   "family": "tabular-ml"
+  },
+  {
+   "id": "stock-price",
+   "title": "Stock price prediction",
+   "kind": "classic",
+   "q": "stock price prediction",
+   "names": ["stock price", "stock prediction", "stock market prediction", "stock forecasting"],
+   "family": "timeseries"
+  },
+  {
+   "id": "crypto-price",
+   "title": "Bitcoin price prediction",
+   "kind": "classic",
+   "q": "bitcoin price prediction",
+   "names": ["bitcoin|crypto|cryptocurrency price", "bitcoin|crypto prediction"],
+   "family": "timeseries"
+  },
+  {
+   "id": "air-quality",
+   "title": "Air quality prediction",
+   "kind": "classic",
+   "q": "air quality prediction",
+   "names": ["air quality", "aqi prediction", "air pollution"],
+   "family": "timeseries"
+  },
+  {
+   "id": "rainfall",
+   "title": "Rainfall or weather prediction",
+   "kind": "classic",
+   "q": "rainfall prediction",
+   "names": ["rainfall prediction", "rain prediction", "weather prediction"],
+   "family": "timeseries"
+  },
+  {
+   "id": "sales-forecast",
+   "title": "Sales forecasting",
+   "kind": "classic",
+   "q": "sales forecasting",
+   "names": ["sales forecasting", "sales prediction", "sales forecast", "demand forecasting"],
+   "family": "timeseries"
+  },
+  {
+   "id": "speech-emotion",
+   "title": "Speech emotion recognition",
+   "kind": "classic",
+   "q": "speech emotion recognition",
+   "names": ["speech emotion"],
+   "family": "nlp-classifier"
+  },
+  {
+   "id": "music-genre",
+   "title": "Music genre classification",
+   "kind": "classic",
+   "q": "music genre classification",
+   "names": ["music genre"],
+   "family": "nlp-classifier"
+  },
+  {
+   "id": "music-recommender",
+   "title": "Music recommender",
+   "kind": "classic",
+   "q": "music recommendation system",
+   "names": ["music|song recommender", "music|song recommendation"],
+   "family": "recommender"
+  },
+  {
+   "id": "recommender",
+   "title": "Recommendation system",
+   "kind": "classic",
+   "q": "recommendation system",
+   "names": ["recommendation system", "recommender system", "recommendation engine", "product recommendation"],
+   "family": "recommender",
+   "generic": true
+  },
+  {
+   "id": "voice-assistant",
+   "title": "Voice assistant",
+   "kind": "classic",
+   "q": "voice assistant",
+   "names": [
+    "voice assistant",
+    "virtual assistant",
+    "desktop assistant",
+    "personal assistant",
+    "=jarvis",
+    "jarvis assistant",
+    "jarvis ai"
+   ],
+   "family": "chatbot"
+  },
+  {
+   "id": "chatbot",
+   "title": "Chatbot",
+   "kind": "classic",
+   "q": "chatbot",
+   "names": ["=chatbot", "college chatbot", "chat bot", "=ai chatbot", "enquiry chatbot", "faq chatbot"],
+   "family": "chatbot"
+  },
+  {
+   "id": "blockchain-voting",
+   "title": "Blockchain voting",
+   "kind": "classic",
+   "q": "blockchain voting",
+   "names": [
+    "blockchain voting",
+    "voting dapp",
+    "voting blockchain",
+    "decentralized voting",
+    "evoting blockchain",
+    "voting ethereum"
+   ],
+   "family": "blockchain"
+  },
+  {
+   "id": "crowdfunding",
+   "title": "Blockchain crowdfunding",
+   "kind": "classic",
+   "q": "crowdfunding",
+   "names": ["crowdfunding", "crowd funding"],
+   "family": "blockchain"
+  },
+  {
+   "id": "nft-marketplace",
+   "title": "NFT marketplace",
+   "kind": "classic",
+   "q": "nft marketplace",
+   "names": ["nft marketplace", "nft market"],
+   "family": "blockchain"
+  },
+  {
+   "id": "supply-chain",
+   "title": "Blockchain supply chain",
+   "kind": "classic",
+   "q": "supply chain blockchain",
+   "names": ["supply chain"],
+   "family": "blockchain"
+  },
+  {
+   "id": "online-voting",
+   "title": "Online voting system",
+   "kind": "classic",
+   "q": "online voting system",
+   "names": ["voting system", "online voting", "=voting", "e voting"],
+   "family": "management-system"
+  },
+  {
+   "id": "library-management",
+   "title": "Library management system",
+   "kind": "classic",
+   "q": "library management system",
+   "names": ["library management", "library system", "=library"],
+   "family": "management-system"
+  },
+  {
+   "id": "hospital-management",
+   "title": "Hospital management system",
+   "kind": "classic",
+   "q": "hospital management system",
+   "names": ["hospital management", "hospital system", "clinic management", "=hms"],
+   "family": "management-system"
+  },
+  {
+   "id": "student-management",
+   "title": "Student management system",
+   "kind": "classic",
+   "q": "student management system",
+   "names": ["student management", "student record", "student database", "student information"],
+   "family": "management-system"
+  },
+  {
+   "id": "employee-management",
+   "title": "Employee management system",
+   "kind": "classic",
+   "q": "employee management system",
+   "names": ["employee management", "employee system", "payroll management", "=ems"],
+   "family": "management-system"
+  },
+  {
+   "id": "inventory-management",
+   "title": "Inventory management system",
+   "kind": "classic",
+   "q": "inventory management system",
+   "names": ["inventory management", "inventory system", "stock management", "=inventory"],
+   "family": "management-system"
+  },
+  {
+   "id": "hostel-management",
+   "title": "Hostel management system",
+   "kind": "classic",
+   "q": "hostel management system",
+   "names": ["hostel management", "hostel system", "mess management"],
+   "family": "management-system"
+  },
+  {
+   "id": "bank-management",
+   "title": "Bank management system",
+   "kind": "classic",
+   "q": "bank management system",
+   "names": ["bank management", "banking system", "bank system", "atm system", "atm simulator", "atm machine"],
+   "family": "management-system"
+  },
+  {
+   "id": "attendance-system",
+   "title": "Attendance management system",
+   "kind": "classic",
+   "q": "attendance management system",
+   "names": ["attendance management", "attendance system", "attendance tracker", "=attendance"],
+   "family": "management-system"
+  },
+  {
+   "id": "railway-reservation",
+   "title": "Railway or bus reservation system",
+   "kind": "classic",
+   "q": "railway reservation system",
+   "names": [
+    "railway reservation",
+    "railway management",
+    "train booking",
+    "train reservation",
+    "bus reservation",
+    "bus booking",
+    "ticket booking",
+    "ticket reservation"
+   ],
+   "family": "management-system"
+  },
+  {
+   "id": "online-exam",
+   "title": "Online examination system",
+   "kind": "classic",
+   "q": "online examination system",
+   "names": ["online examination", "online exam", "exam portal", "examination system", "exam system"],
+   "family": "management-system"
+  },
+  {
+   "id": "management-generic",
+   "title": "A management system",
+   "kind": "classic",
+   "q": "management system",
+   "names": ["management system", "managment system", "=erp", "college erp", "school erp"],
+   "family": "management-system",
+   "generic": true
+  },
+  {
+   "id": "smart-parking",
+   "title": "Smart parking",
+   "kind": "classic",
+   "q": "smart parking",
+   "names": ["smart parking", "parking system", "parking management", "car parking"],
+   "family": "iot"
+  },
+  {
+   "id": "home-automation",
+   "title": "Home automation",
+   "kind": "classic",
+   "q": "home automation",
+   "names": ["home automation", "smart home"],
+   "family": "iot"
+  },
+  {
+   "id": "smart-irrigation",
+   "title": "Smart irrigation",
+   "kind": "classic",
+   "q": "smart irrigation",
+   "names": ["smart irrigation", "irrigation system", "smart agriculture", "smart farming"],
+   "family": "iot"
+  },
+  {
+   "id": "weather-station",
+   "title": "IoT weather station",
+   "kind": "classic",
+   "q": "weather station",
+   "names": ["weather station", "weather monitoring"],
+   "family": "iot"
+  },
+  {
+   "id": "zomato-analysis",
+   "title": "Zomato data analysis",
+   "kind": "classic",
+   "q": "zomato analysis",
+   "names": ["zomato analysis", "zomato eda", "zomato data", "zomato restaurant"],
+   "family": "data-analysis"
+  },
+  {
+   "id": "ipl-analysis",
+   "title": "IPL data analysis",
+   "kind": "classic",
+   "q": "ipl analysis",
+   "names": ["ipl analysis", "ipl eda", "ipl data", "=ipl"],
+   "family": "data-analysis"
+  },
+  {
+   "id": "netflix-analysis",
+   "title": "Netflix data analysis",
+   "kind": "classic",
+   "q": "netflix analysis",
+   "names": ["netflix analysis", "netflix eda", "netflix data"],
+   "family": "data-analysis"
+  },
+  {
+   "id": "eda",
+   "title": "Exploratory data analysis notebook",
+   "kind": "classic",
+   "q": "exploratory data analysis",
+   "names": [
+    "=eda",
+    "exploratory data analysis",
+    "sales analysis",
+    "superstore analysis",
+    "data analysis project",
+    "uber analysis",
+    "uber data",
+    "covid analysis",
+    "covid19 analysis"
+   ],
+   "family": "data-analysis"
+  },
+  {
+   "id": "todo",
+   "title": "To-do app",
+   "kind": "starter",
+   "q": "todo app",
+   "names": ["=todo", "=todo list", "=todolist", "=task list", "=todo manager"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "task-manager",
+   "title": "Task manager",
+   "kind": "starter",
+   "q": "task manager",
+   "names": ["=task manager", "=task management", "=task tracker", "=taskify"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "notes",
+   "title": "Notes app",
+   "kind": "starter",
+   "q": "notes app",
+   "names": ["=note", "=notepad", "=note taking", "=note keeper", "=keeper", "=sticky note"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "blog",
+   "title": "Blog app",
+   "kind": "starter",
+   "q": "blog app",
+   "names": ["=blog", "=blogging", "=blog platform", "=blog site", "=blogify", "=mern blog", "=blog post"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "expense-tracker",
+   "title": "Expense tracker",
+   "kind": "starter",
+   "q": "expense tracker",
+   "names": ["expense tracker", "budget tracker", "expense manager", "=expense", "money tracker", "finance tracker", "=budget"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "auth",
+   "title": "Login and signup system",
+   "kind": "starter",
+   "q": "login system",
+   "names": [
+    "=auth",
+    "=login",
+    "=login system",
+    "=login signup",
+    "=login page",
+    "=login form",
+    "=login registration",
+    "=auth system",
+    "=jwt auth",
+    "=user auth",
+    "=signup login",
+    "=registration form",
+    "=login register",
+    "=signup",
+    "=signin"
+   ],
+   "family": "crud-starter"
+  },
+  {
+   "id": "resume-builder",
+   "title": "Resume builder",
+   "kind": "starter",
+   "q": "resume builder",
+   "names": ["resume builder", "cv builder", "resume maker", "resume generator"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "contact-book",
+   "title": "Contact or address book",
+   "kind": "starter",
+   "q": "contact book",
+   "names": [
+    "=contact book",
+    "=contact manager",
+    "=address book",
+    "=contact list",
+    "=phonebook",
+    "=phone book",
+    "=contact management"
+   ],
+   "family": "crud-starter"
+  },
+  {
+   "id": "weather",
+   "title": "Weather app",
+   "kind": "starter",
+   "q": "weather app",
+   "names": [
+    "=weather",
+    "=weather forecast",
+    "=weather dashboard",
+    "=weather report",
+    "=weather api",
+    "=weather now",
+    "=weather application"
+   ],
+   "family": "api-toy"
+  },
+  {
+   "id": "movie-app",
+   "title": "Movie search app",
+   "kind": "starter",
+   "q": "movie app",
+   "names": [
+    "=movie",
+    "=movie search",
+    "=movie db",
+    "=moviedb",
+    "=movie database",
+    "=movie finder",
+    "=movie hub",
+    "=movie list",
+    "=imdb clone",
+    "=movie review"
+   ],
+   "family": "api-toy"
+  },
+  {
+   "id": "news-app",
+   "title": "News app",
+   "kind": "starter",
+   "q": "news app",
+   "names": ["=news", "=news portal", "=news api", "=news feed", "=news reader", "=newsify"],
+   "family": "api-toy"
+  },
+  {
+   "id": "recipe-app",
+   "title": "Recipe app",
+   "kind": "starter",
+   "q": "recipe app",
+   "names": ["=recipe", "recipe finder", "recipe book", "recipe search", "=food recipe", "=meal finder"],
+   "family": "api-toy"
+  },
+  {
+   "id": "currency-converter",
+   "title": "Currency converter",
+   "kind": "starter",
+   "q": "currency converter",
+   "names": ["currency converter", "currency exchange", "=currency"],
+   "family": "api-toy"
+  },
+  {
+   "id": "crypto-tracker",
+   "title": "Crypto price tracker",
+   "kind": "starter",
+   "q": "crypto tracker",
+   "names": ["crypto tracker", "crypto dashboard", "cryptocurrency tracker", "=cryptoverse", "crypto price tracker", "=crypto"],
+   "family": "api-toy"
+  },
+  {
+   "id": "github-finder",
+   "title": "GitHub profile finder",
+   "kind": "starter",
+   "q": "github finder",
+   "names": ["github finder", "github profile finder", "github user search", "github search", "=github profile viewer"],
+   "family": "api-toy"
+  },
+  {
+   "id": "pokedex",
+   "title": "Pokedex",
+   "kind": "starter",
+   "q": "pokedex",
+   "names": ["pokedex", "=pokemon", "pokemon api", "pokemon search"],
+   "family": "api-toy"
+  },
+  {
+   "id": "quote-generator",
+   "title": "Random quote generator",
+   "kind": "starter",
+   "q": "quote generator",
+   "names": ["quote generator", "random quote", "=quote", "quote machine"],
+   "family": "api-toy"
+  },
+  {
+   "id": "dictionary",
+   "title": "Dictionary app",
+   "kind": "starter",
+   "q": "dictionary app",
+   "names": ["=dictionary", "=dictionary api", "=word search"],
+   "family": "api-toy"
+  },
+  {
+   "id": "covid-tracker",
+   "title": "COVID-19 tracker",
+   "kind": "starter",
+   "q": "covid tracker",
+   "names": ["covid tracker", "covid19 tracker", "corona tracker", "covid dashboard", "covid 19 tracker"],
+   "family": "api-toy"
+  },
+  {
+   "id": "chat-app",
+   "title": "Chat app",
+   "kind": "starter",
+   "q": "chat app",
+   "names": [
+    "=chat",
+    "=chatting",
+    "=realtime chat",
+    "=real time chat",
+    "=chat application",
+    "=chat room",
+    "=socket chat",
+    "=socket io chat",
+    "=mern chat",
+    "=chatify",
+    "=chatty",
+    "=messenger",
+    "=messaging",
+    "=group chat",
+    "=live chat"
+   ],
+   "family": "chat"
+  },
+  {
+   "id": "video-call",
+   "title": "Video call app",
+   "kind": "starter",
+   "q": "video call app",
+   "names": ["video call", "video chat", "video conferencing", "video conference", "video meet", "webrtc video"],
+   "family": "chat"
+  },
+  {
+   "id": "ecommerce",
+   "title": "E-commerce store",
+   "kind": "starter",
+   "q": "ecommerce",
+   "names": [
+    "=ecommerce",
+    "=ecommerce store",
+    "=ecommerce shop",
+    "=ecommerce platform",
+    "=online store",
+    "=online shop",
+    "=shopping cart",
+    "=shopping",
+    "=shop",
+    "=store",
+    "=mern ecommerce",
+    "=ecommerce cart",
+    "=shopify clone",
+    "=online shopping",
+    "=shopping site",
+    "=ecommerce admin",
+    "=ecommerce dashboard",
+    "=cart"
+   ],
+   "family": "ecommerce"
+  },
+  {
+   "id": "food-delivery",
+   "title": "Food delivery app",
+   "kind": "starter",
+   "q": "food delivery app",
+   "names": ["food delivery", "food ordering", "food order", "=food", "restaurant ordering", "online food"],
+   "family": "marketplace"
+  },
+  {
+   "id": "restaurant-site",
+   "title": "Restaurant website",
+   "kind": "starter",
+   "q": "restaurant website",
+   "names": [
+    "=restaurant",
+    "restaurant website",
+    "restaurant management",
+    "restaurant booking",
+    "restaurant reservation",
+    "=cafe",
+    "=coffee shop"
+   ],
+   "family": "marketplace"
+  },
+  {
+   "id": "job-portal",
+   "title": "Job portal",
+   "kind": "starter",
+   "q": "job portal",
+   "names": [
+    "job portal",
+    "job board",
+    "job finder",
+    "job search",
+    "job listing",
+    "=jobportal",
+    "=job",
+    "job hunt",
+    "=jobify",
+    "placement portal",
+    "job tracker"
+   ],
+   "family": "marketplace"
+  },
+  {
+   "id": "doctor-appointment",
+   "title": "Appointment booking system",
+   "kind": "starter",
+   "q": "doctor appointment",
+   "names": ["doctor appointment", "appointment booking", "appointment system", "appointment scheduler", "doctor booking"],
+   "family": "marketplace"
+  },
+  {
+   "id": "hotel-booking",
+   "title": "Hotel booking",
+   "kind": "starter",
+   "q": "hotel booking",
+   "names": ["hotel booking", "hotel management", "hotel reservation", "room booking", "=hotel", "booking clone"],
+   "family": "marketplace"
+  },
+  {
+   "id": "real-estate",
+   "title": "Real estate listings",
+   "kind": "starter",
+   "q": "real estate",
+   "names": ["real estate", "realestate", "property listing", "house rental", "rental app"],
+   "family": "marketplace"
+  },
+  {
+   "id": "travel",
+   "title": "Travel or tourism site",
+   "kind": "starter",
+   "q": "travel website",
+   "names": [
+    "travel website",
+    "travel agency",
+    "tour booking",
+    "tourism website",
+    "trip planner",
+    "travel planner",
+    "=travel",
+    "=tourism",
+    "tours travels"
+   ],
+   "family": "marketplace"
+  },
+  {
+   "id": "movie-ticket",
+   "title": "Movie ticket booking",
+   "kind": "starter",
+   "q": "movie ticket booking",
+   "names": ["movie ticket", "movie booking", "ticket booking system", "bookmyshow clone", "=bookmyshow"],
+   "family": "marketplace"
+  },
+  {
+   "id": "event-management",
+   "title": "Event management",
+   "kind": "starter",
+   "q": "event management",
+   "names": ["event management", "event booking", "event planner", "event registration", "=evently"],
+   "family": "marketplace"
+  },
+  {
+   "id": "lms",
+   "title": "E-learning platform (LMS)",
+   "kind": "starter",
+   "q": "lms",
+   "names": [
+    "e learning",
+    "elearning",
+    "=lms",
+    "learning management",
+    "online course",
+    "online learning",
+    "course platform",
+    "=edtech",
+    "education platform",
+    "=udemy clone"
+   ],
+   "family": "course-fullstack"
+  },
+  {
+   "id": "social-media",
+   "title": "Social media app",
+   "kind": "starter",
+   "q": "social media app",
+   "names": ["social media", "social network", "=social", "=socialmedia", "=mern social"],
+   "family": "social"
+  },
+  {
+   "id": "music-player",
+   "title": "Music player",
+   "kind": "starter",
+   "q": "music player",
+   "names": ["music player", "=music", "audio player", "=musicplayer", "mp3 player", "music streaming"],
+   "family": "ui-clone"
+  },
+  {
+   "id": "landing-page",
+   "title": "Landing page",
+   "kind": "starter",
+   "q": "landing page",
+   "names": ["landing page", "=landing", "=landingpage", "=homepage"],
+   "family": "ui-clone"
+  },
+  {
+   "id": "admin-dashboard",
+   "title": "Admin dashboard",
+   "kind": "starter",
+   "q": "admin dashboard",
+   "names": ["admin dashboard", "admin panel", "=dashboard", "=react dashboard", "=admin"],
+   "family": "ui-clone"
+  },
+  {
+   "id": "url-shortener",
+   "title": "URL shortener",
+   "kind": "starter",
+   "q": "url shortener",
+   "names": ["url shortener", "link shortener", "url shortner", "short url", "=shortly", "=urlshortener", "=shorturl"],
+   "family": "systems-starter"
+  },
+  {
+   "id": "code-editor",
+   "title": "Online code editor or judge",
+   "kind": "starter",
+   "q": "code editor",
+   "names": ["code editor", "online compiler", "online ide", "code compiler", "=codepen clone", "online judge", "code runner"],
+   "family": "systems-starter"
+  },
+  {
+   "id": "file-sharing",
+   "title": "File sharing app",
+   "kind": "starter",
+   "q": "file sharing",
+   "names": ["file sharing", "file share", "file upload", "file transfer", "drive clone", "cloud storage", "dropbox clone"],
+   "family": "systems-starter"
+  },
+  {
+   "id": "collab-editor",
+   "title": "Collaborative editor or whiteboard",
+   "kind": "starter",
+   "q": "collaborative whiteboard",
+   "names": [
+    "collaborative editor",
+    "collaborative whiteboard",
+    "=whiteboard",
+    "docs clone",
+    "collaborative code editor",
+    "realtime editor",
+    "=excalidraw clone"
+   ],
+   "family": "systems-starter"
+  },
+  {
+   "id": "text-editor",
+   "title": "Text editor",
+   "kind": "starter",
+   "q": "text editor",
+   "names": ["text editor", "rich text editor", "markdown editor", "=notepad clone", "markdown previewer"],
+   "family": "systems-starter"
+  },
+  {
+   "id": "password-generator",
+   "title": "Password generator",
+   "kind": "starter",
+   "q": "password generator",
+   "names": ["password generator", "=passgen", "password gen"],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "password-manager",
+   "title": "Password manager",
+   "kind": "starter",
+   "q": "password manager",
+   "names": ["password manager", "password vault", "password keeper"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "qr-code",
+   "title": "QR code generator",
+   "kind": "starter",
+   "q": "qr code generator",
+   "names": ["qr code", "qr generator", "qrcode generator", "=qrcode", "qr scanner"],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "calculator",
+   "title": "Calculator",
+   "kind": "starter",
+   "q": "calculator",
+   "names": [
+    "=calculator",
+    "=calc",
+    "=simple calculator",
+    "=basic calculator",
+    "=js calculator",
+    "=scientific calculator",
+    "=calculator gui",
+    "=tip calculator",
+    "=age calculator",
+    "=bmi calculator",
+    "=bmi",
+    "=emi calculator",
+    "=sgpa calculator",
+    "=cgpa calculator",
+    "=gpa calculator",
+    "=loan calculator"
+   ],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "clock",
+   "title": "Clock or stopwatch",
+   "kind": "starter",
+   "q": "digital clock",
+   "names": [
+    "=clock",
+    "digital clock",
+    "analog clock",
+    "=stopwatch",
+    "=timer",
+    "=countdown timer",
+    "=countdown",
+    "=pomodoro",
+    "pomodoro timer",
+    "=alarm clock"
+   ],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "typing-test",
+   "title": "Typing speed test",
+   "kind": "starter",
+   "q": "typing test",
+   "names": ["typing test", "typing speed", "typing game", "typing tutor", "typing master", "=monkeytype clone"],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "quiz",
+   "title": "Quiz app",
+   "kind": "starter",
+   "q": "quiz app",
+   "names": [
+    "=quiz",
+    "=quiz game",
+    "=quizzer",
+    "=trivia",
+    "=quiz application",
+    "=quizzy",
+    "=mcq",
+    "=online quiz",
+    "=quiz system"
+   ],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "tic-tac-toe",
+   "title": "Tic-tac-toe",
+   "kind": "starter",
+   "q": "tic tac toe",
+   "names": ["tictactoe", "tic tac toe", "tic tac"],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "snake",
+   "title": "Snake game",
+   "kind": "starter",
+   "q": "snake game",
+   "names": ["=snake", "snake game", "=snake xenzia", "snake ladder"],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "rock-paper-scissors",
+   "title": "Rock paper scissors",
+   "kind": "starter",
+   "q": "rock paper scissors",
+   "names": ["rock paper scissor", "rock paper scissors", "stone paper scissor", "stone paper scissors", "=rps"],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "small-games",
+   "title": "A classic arcade or puzzle game",
+   "kind": "starter",
+   "q": "flappy bird",
+   "names": [
+    "flappy bird",
+    "=flappybird",
+    "=2048",
+    "=2048 game",
+    "=hangman",
+    "hangman game",
+    "=pong",
+    "pong game",
+    "=tetris",
+    "tetris game",
+    "=minesweeper",
+    "memory game",
+    "=sudoku",
+    "sudoku solver",
+    "sudoku game",
+    "=chess",
+    "chess game",
+    "=wordle",
+    "wordle clone",
+    "dino game",
+    "=simon game",
+    "simon says",
+    "dice game",
+    "=dice",
+    "guess the number",
+    "number guessing",
+    "car racing game",
+    "space invaders",
+    "=breakout",
+    "brick breaker",
+    "whack a mole",
+    "=ludo",
+    "=connect four",
+    "connect 4",
+    "candy crush",
+    "=game",
+    "=games",
+    "=mini games",
+    "=minigames"
+   ],
+   "family": "visualizer-game",
+   "generic": true,
+   "live": true
+  },
+  {
+   "id": "sorting-visualizer",
+   "title": "Sorting visualiser",
+   "kind": "starter",
+   "q": "sorting visualizer",
+   "names": [
+    "sorting visualizer",
+    "sort visualizer",
+    "algorithm visualizer",
+    "sorting algorithm visualizer",
+    "algo visualizer",
+    "dsa visualizer",
+    "sorting visualiser"
+   ],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "pathfinding-visualizer",
+   "title": "Pathfinding visualiser",
+   "kind": "starter",
+   "q": "pathfinding visualizer",
+   "names": [
+    "pathfinding visualizer",
+    "path finding",
+    "=pathfinder",
+    "pathfinding",
+    "maze solver",
+    "dijkstra visualizer",
+    "graph visualizer"
+   ],
+   "family": "visualizer-game"
+  },
+  {
+   "id": "image-generator",
+   "title": "AI image generator",
+   "kind": "starter",
+   "q": "ai image generator",
+   "names": ["image generator", "text to image", "=dall e clone", "ai image", "=midjourney clone"],
+   "family": "genai-wrapper"
+  },
+  {
+   "id": "ai-mock-interview",
+   "title": "AI mock interview",
+   "kind": "starter",
+   "q": "ai mock interview",
+   "names": ["mock interview", "ai interview", "interview prep ai", "ai interviewer", "interview bot", "=prepwise"],
+   "family": "genai-wrapper"
+  },
+  {
+   "id": "ai-code-reviewer",
+   "title": "AI code reviewer",
+   "kind": "starter",
+   "q": "ai code reviewer",
+   "names": ["code reviewer", "ai code review", "code review ai"],
+   "family": "genai-wrapper"
+  },
+  {
+   "id": "pdf-chat",
+   "title": "Chat with PDF (RAG chatbot)",
+   "kind": "starter",
+   "q": "chat with pdf",
+   "names": [
+    "chat with pdf",
+    "pdf chat",
+    "chatpdf",
+    "pdf chatbot",
+    "pdf qa",
+    "chat pdf",
+    "rag chatbot",
+    "document chatbot",
+    "=rag",
+    "rag app",
+    "=rag pipeline"
+   ],
+   "family": "genai-wrapper"
+  },
+  {
+   "id": "ai-saas",
+   "title": "AI chatbot or SaaS wrapper",
+   "kind": "starter",
+   "q": "ai chatbot",
+   "names": [
+    "ai chatbot",
+    "=ai assistant",
+    "=ai saas",
+    "=genius",
+    "ai content generator",
+    "ai blog generator",
+    "ai writer",
+    "=ai chat",
+    "ai resume builder",
+    "ai companion",
+    "=gpt wrapper"
+   ],
+   "family": "genai-wrapper",
+   "generic": true
+  },
+  {
+   "id": "image-gallery",
+   "title": "Image gallery or image search",
+   "kind": "starter",
+   "q": "image gallery",
+   "names": ["image gallery", "photo gallery", "=gallery", "image search", "image finder"],
+   "family": "api-toy"
+  },
+  {
+   "id": "grocery-store",
+   "title": "Grocery store app",
+   "kind": "starter",
+   "q": "grocery store",
+   "names": ["grocery delivery", "=grocery", "grocery store", "grocery shop", "grocery list"],
+   "family": "ecommerce"
+  },
+  {
+   "id": "clone-chatgpt",
+   "title": "ChatGPT clone",
+   "kind": "starter",
+   "q": "chatgpt clone",
+   "names": ["chatgpt clone", "chat gpt clone", "=chatgpt", "gpt clone"],
+   "family": "genai-wrapper"
+  },
+  {
+   "id": "clone-gemini",
+   "title": "Gemini clone",
+   "kind": "starter",
+   "q": "gemini clone",
+   "names": ["gemini clone", "=gemini", "=gemini ai", "=gemini chatbot"],
+   "family": "genai-wrapper"
+  },
+  {
+   "id": "clone-netflix",
+   "title": "Netflix clone",
+   "kind": "starter",
+   "q": "netflix clone",
+   "names": ["netflix clone", "=netflix", "=netflix ui"],
+   "family": "ui-clone"
+  },
+  {
+   "id": "clone-amazon",
+   "title": "Amazon clone",
+   "kind": "starter",
+   "q": "amazon clone",
+   "names": ["amazon clone", "=amazon", "=amazon ui"],
+   "family": "ecommerce"
+  },
+  {
+   "id": "clone-flipkart",
+   "title": "Flipkart clone",
+   "kind": "starter",
+   "q": "flipkart clone",
+   "names": ["flipkart clone", "=flipkart", "flipkart mern"],
+   "family": "ecommerce"
+  },
+  {
+   "id": "clone-myntra",
+   "title": "Myntra clone",
+   "kind": "starter",
+   "q": "myntra clone",
+   "names": ["myntra clone", "=myntra"],
+   "family": "ecommerce"
+  },
+  {
+   "id": "clone-blinkit",
+   "title": "Blinkit clone",
+   "kind": "starter",
+   "q": "blinkit clone",
+   "names": ["blinkit clone", "=blinkit", "=zepto clone", "=zepto", "=bigbasket clone"],
+   "family": "ecommerce"
+  },
+  {
+   "id": "clone-youtube",
+   "title": "YouTube clone",
+   "kind": "starter",
+   "q": "youtube clone",
+   "names": ["youtube clone", "=youtube", "yt clone", "=youtube ui"],
+   "family": "video"
+  },
+  {
+   "id": "clone-spotify",
+   "title": "Spotify clone",
+   "kind": "starter",
+   "q": "spotify clone",
+   "names": ["spotify clone", "=spotify", "=spotify ui"],
+   "family": "ui-clone"
+  },
+  {
+   "id": "clone-twitter",
+   "title": "Twitter / X clone",
+   "kind": "starter",
+   "q": "twitter clone",
+   "names": ["twitter clone", "=twitter", "x clone", "=threads clone", "threads clone"],
+   "family": "social"
+  },
+  {
+   "id": "clone-instagram",
+   "title": "Instagram clone",
+   "kind": "starter",
+   "q": "instagram clone",
+   "names": ["instagram clone", "=instagram", "insta clone", "=instaclone"],
+   "family": "social"
+  },
+  {
+   "id": "clone-facebook",
+   "title": "Facebook clone",
+   "kind": "starter",
+   "q": "facebook clone",
+   "names": ["facebook clone", "=facebook", "fb clone"],
+   "family": "social"
+  },
+  {
+   "id": "clone-linkedin",
+   "title": "LinkedIn clone",
+   "kind": "starter",
+   "q": "linkedin clone",
+   "names": ["linkedin clone", "=linkedin"],
+   "family": "social"
+  },
+  {
+   "id": "clone-reddit",
+   "title": "Reddit clone",
+   "kind": "starter",
+   "q": "reddit clone",
+   "names": ["reddit clone", "=reddit"],
+   "family": "social"
+  },
+  {
+   "id": "clone-whatsapp",
+   "title": "WhatsApp clone",
+   "kind": "starter",
+   "q": "whatsapp clone",
+   "names": ["whatsapp clone", "=whatsapp", "=whatsapp web", "=whatsapp ui", "telegram clone"],
+   "family": "chat"
+  },
+  {
+   "id": "clone-discord",
+   "title": "Discord or Slack clone",
+   "kind": "starter",
+   "q": "discord clone",
+   "names": ["discord clone", "slack clone", "=discord", "teams clone"],
+   "family": "chat"
+  },
+  {
+   "id": "clone-zoom",
+   "title": "Zoom clone",
+   "kind": "starter",
+   "q": "zoom clone",
+   "names": ["zoom clone", "=zoom", "google meet clone", "meet clone", "=apna video call", "apna video"],
+   "family": "chat"
+  },
+  {
+   "id": "clone-airbnb",
+   "title": "Airbnb clone",
+   "kind": "starter",
+   "q": "airbnb clone",
+   "names": ["airbnb clone", "=airbnb", "air bnb"],
+   "family": "marketplace"
+  },
+  {
+   "id": "clone-uber",
+   "title": "Uber clone",
+   "kind": "starter",
+   "q": "uber clone",
+   "names": [
+    "uber clone",
+    "=uber",
+    "ola clone",
+    "rapido clone",
+    "ride sharing",
+    "ride booking",
+    "cab booking",
+    "=ride hailing"
+   ],
+   "family": "marketplace"
+  },
+  {
+   "id": "clone-zomato",
+   "title": "Zomato or Swiggy clone",
+   "kind": "starter",
+   "q": "zomato clone",
+   "names": ["zomato clone", "swiggy clone", "=zomato", "=swiggy", "=swiggy ui", "=foodpanda clone"],
+   "family": "marketplace"
+  },
+  {
+   "id": "clone-tinder",
+   "title": "Tinder clone",
+   "kind": "starter",
+   "q": "tinder clone",
+   "names": ["tinder clone", "=tinder", "dating app"],
+   "family": "social"
+  },
+  {
+   "id": "clone-google",
+   "title": "Google clone",
+   "kind": "starter",
+   "q": "google clone",
+   "names": ["google clone", "=google", "google search clone", "=google homepage"],
+   "family": "ui-clone"
+  },
+  {
+   "id": "clone-trello",
+   "title": "Trello or Notion clone",
+   "kind": "starter",
+   "q": "trello clone",
+   "names": ["trello clone", "notion clone", "=kanban", "kanban board", "=trello", "jira clone", "=notion"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "clone-pinterest",
+   "title": "Pinterest clone",
+   "kind": "starter",
+   "q": "pinterest clone",
+   "names": ["pinterest clone", "=pinterest", "=unsplash clone"],
+   "family": "ui-clone"
+  },
+  {
+   "id": "clone-olx",
+   "title": "OLX clone",
+   "kind": "starter",
+   "q": "olx clone",
+   "names": ["olx clone", "=olx", "buy sell", "=marketplace", "college marketplace"],
+   "family": "marketplace"
+  },
+  {
+   "id": "clone-linktree",
+   "title": "Linktree clone",
+   "kind": "starter",
+   "q": "linktree clone",
+   "names": ["linktree clone", "=linktree", "=bitlinks", "link in bio"],
+   "family": "crud-starter"
+  },
+  {
+   "id": "clone-generic",
+   "title": "A clone",
+   "kind": "starter",
+   "q": "clone",
+   "names": ["clone"],
+   "family": "ui-clone",
+   "generic": true,
+   "live": true
+  },
+  {
+   "id": "portfolio",
+   "title": "Portfolio site",
+   "kind": "exempt",
+   "q": "portfolio",
+   "names": [
+    "portfolio",
+    "=resume",
+    "=cv",
+    "=my resume",
+    "personal website",
+    "personal site",
+    "=me",
+    "=about me",
+    "=personal",
+    "=profile",
+    "=bio",
+    "=my site"
+   ],
+   "why": "Everyone has one. Not counted for or against you."
+  },
+  {
+   "id": "coursework",
+   "title": "Coursework, practice or DSA",
+   "kind": "exempt",
+   "q": "dsa",
+   "names": [
+    "=dsa",
+    "dsa",
+    "leetcode",
+    "hackerrank",
+    "codechef",
+    "codeforces",
+    "geeksforgeeks",
+    "=gfg",
+    "gfg",
+    "striver",
+    "neetcode",
+    "blind 75",
+    "competitive programming",
+    "=cp",
+    "assignment",
+    "assignments",
+    "=lab",
+    "lab programs",
+    "lab manual",
+    "=labs",
+    "practice",
+    "practise",
+    "practical",
+    "practicals",
+    "tutorial",
+    "tutorials",
+    "=course",
+    "bootcamp",
+    "cohort",
+    "exercises",
+    "exercise",
+    "30 days",
+    "100 days",
+    "50 projects",
+    "=semester",
+    "=sem",
+    "sem 1|2|3|4|5|6|7|8",
+    "interview preparation",
+    "interview prep",
+    "placement preparation",
+    "placement prep",
+    "namaste javascript",
+    "sigma web dev",
+    "sigma web",
+    "web dev course",
+    "js hindi",
+    "chai aur",
+    "playground",
+    "=sandbox",
+    "=test",
+    "=testing",
+    "=temp",
+    "=demo",
+    "hello world",
+    "first repo",
+    "=dotfiles",
+    "=config",
+    "=snippets",
+    "=notes",
+    "=cheatsheet",
+    "study material",
+    "java programs",
+    "python programs",
+    "c programs",
+    "cpp programs",
+    "=java",
+    "=python",
+    "=cpp",
+    "=c",
+    "=javascript",
+    "=js",
+    "=html",
+    "=css",
+    "=html css",
+    "=html css js",
+    "=react",
+    "=sql",
+    "=dbms",
+    "=oops",
+    "=os",
+    "=cn",
+    "java basics",
+    "python basics",
+    "data structures",
+    "=algorithms",
+    "=codes",
+    "=code",
+    "=programs",
+    "=projects",
+    "=mini projects",
+    "=web development",
+    "=webdev",
+    "=frontend",
+    "=backend",
+    "internship",
+    "=task",
+    "=tasks",
+    "codsoft",
+    "codealpha",
+    "oasis infobyte",
+    "prodigy infotech",
+    "=hacktoberfest",
+    "=git",
+    "=github",
+    "=readme",
+    "=learning",
+    "=machine learning",
+    "=deep learning",
+    "=ml",
+    "=dl",
+    "=ai ml",
+    "=data science",
+    "=ai",
+    "=first",
+    "=nlp",
+    "=computer vision",
+    "=web dev",
+    "=full stack development",
+    "=development",
+    "=study",
+    "=college",
+    "=btech",
+    "=engineering",
+    "=academics",
+    "=academic",
+    "=coding",
+    "=programming",
+    "=problem solving",
+    "=solutions",
+    "=challenges",
+    "=basics",
+    "=fundamentals",
+    "=revision",
+    "=prep",
+    "=core java",
+    "=advanced java",
+    "=java dsa",
+    "=python dsa",
+    "=cpp dsa",
+    "=dsa java|python|cpp|c",
+    "=oop",
+    "=numpy pandas",
+    "=pandas",
+    "=numpy"
+   ],
+   "why": "Practice and coursework, not a project. Not counted."
+  }
+ ],
+ "tells": [
+  {
+   "file": "tmdb_5000_movies.csv",
+   "project": "movie-recommender",
+   "note": "the TMDB 5000 file every copy of this tutorial ships"
+  },
+  {
+   "file": "tmdb_5000_credits.csv",
+   "project": "movie-recommender",
+   "note": "the TMDB 5000 file every copy of this tutorial ships"
+  },
+  {"file": "movie_dict.pkl", "project": "movie-recommender", "note": "the pickle saved in the tutorial's notebook"},
+  {"file": "stop_hinglish.txt", "project": "whatsapp-chat-analysis", "note": "the stop-word file from the tutorial"},
+  {"file": "athlete_events.csv", "project": "olympics-analysis", "note": "the '120 years of Olympics' Kaggle file"},
+  {"file": "noc_regions.csv", "project": "olympics-analysis", "note": "the '120 years of Olympics' Kaggle file"},
+  {"file": "laptop_data.csv", "project": "laptop-price", "note": "the tutorial's dataset"},
+  {"file": "deliveries.csv", "project": "ipl-win", "note": "the ball-by-ball IPL Kaggle file"},
+  {"file": "bengaluru_house_data.csv", "project": "bengaluru-house-price", "note": "the Kaggle CSV the tutorial uses"},
+  {
+   "file": "bengaluru_house_prices.csv",
+   "project": "bengaluru-house-price",
+   "note": "the Kaggle CSV the tutorial uses"
+  },
+  {
+   "file": "banglore_home_prices_model.pickle",
+   "project": "bengaluru-house-price",
+   "note": "the model file saved in the tutorial, spelling mistake included"
+  },
+  {
+   "file": "bangalore_home_prices_model.pickle",
+   "project": "bengaluru-house-price",
+   "note": "the model file saved in the tutorial"
+  },
+  {"file": "stud.csv", "project": "mlproject", "note": "the student-performance CSV from the tutorial"},
+  {"file": "creditcard.csv", "project": "credit-card-fraud", "note": "the Kaggle creditcard.csv"},
+  {"file": "crop_recommendation.csv", "project": "crop-recommendation", "note": "the Kaggle crop recommendation CSV"},
+  {"file": "fer2013.csv", "project": "emotion", "note": "the FER-2013 dataset"},
+  {
+   "file": "shape_predictor_68_face_landmarks.dat",
+   "project": "drowsiness",
+   "note": "dlib's 68-landmark model, the stock file behind most drowsiness and face-landmark demos"
+  },
+  {
+   "file": "haarcascade_frontalface_default.xml",
+   "project": "face-recognition",
+   "note": "OpenCV's stock Haar cascade, the file behind most face demos"
+  },
+  {"file": "haarcascade_eye.xml", "project": "face-recognition", "note": "OpenCV's stock Haar cascade"},
+  {"file": "spam.csv", "project": "sms-spam", "note": "the SMS Spam Collection CSV"},
+  {"file": "heart.csv", "project": "heart-disease", "note": "the UCI heart disease CSV"},
+  {"file": "heart_disease_data.csv", "project": "heart-disease", "note": "the UCI heart disease CSV"},
+  {"file": "diabetes.csv", "project": "diabetes", "note": "the Pima Indians diabetes CSV"},
+  {"file": "titanic.csv", "project": "titanic", "note": "the Titanic CSV"},
+  {"file": "iris.csv", "project": "iris", "note": "the Iris CSV"},
+  {"file": "winequality-red.csv", "project": "wine-quality", "note": "the UCI wine quality CSV"},
+  {"file": "mall_customers.csv", "project": "customer-segmentation", "note": "the Mall Customers Kaggle CSV"},
+  {"file": "wa_fn-usec_-telco-customer-churn.csv", "project": "churn", "note": "the Telco churn Kaggle CSV"},
+  {"file": "telco-customer-churn.csv", "project": "churn", "note": "the Telco churn Kaggle CSV"},
+  {"file": "parkinsons.data", "project": "parkinsons", "note": "the UCI Parkinson's dataset"},
+  {"file": "parkinsons.csv", "project": "parkinsons", "note": "the UCI Parkinson's dataset"},
+  {"file": "imdb dataset.csv", "project": "sentiment", "note": "the IMDB 50k reviews CSV"},
+  {"file": "fake_or_real_news.csv", "project": "fake-news", "note": "the stock fake-news CSV"},
+  {"file": "fake.csv", "project": "fake-news", "note": "the Kaggle Fake/True news CSV pair"},
+  {"file": "quikr_car.csv", "project": "car-price", "note": "the Quikr car CSV from a popular tutorial"},
+  {"file": "car data.csv", "project": "car-price", "note": "the CarDekho CSV"},
+  {"file": "zomato.csv", "project": "zomato-analysis", "note": "the Zomato Bangalore Kaggle CSV"},
+  {"file": "netflix_titles.csv", "project": "netflix-analysis", "note": "the Netflix titles Kaggle CSV"},
+  {"file": "yolov3.weights", "project": "object-detection", "note": "stock YOLOv3 weights"},
+  {"file": "coco.names", "project": "object-detection", "note": "the stock COCO class list"},
+  {"file": "kidney_disease.csv", "project": "disease-prediction", "note": "the UCI chronic kidney disease CSV"},
+  {"file": "loan_prediction.csv", "project": "loan", "note": "the Analytics Vidhya loan prediction CSV"},
+  {"file": "plantvillage", "dir": true, "project": "plant-disease", "note": "the PlantVillage lab dataset"},
+  {"file": "plantvillage dataset", "dir": true, "project": "plant-disease", "note": "the PlantVillage lab dataset"}
+ ]
+}

@@ -1,0 +1,123 @@
+{
+  "version": 1,
+  "about": "Projects that almost nobody has built. 'q' is the GitHub repo-name search used for the count; every 'start' link was checked to exist when this list was written. Counts are refreshed by scripts/refresh.mjs.",
+  "ideas": [
+    {
+      "id": "kannada-braille",
+      "title": "Kannada textbooks in Braille",
+      "q": "kannada braille",
+      "for": "CSE / ISE",
+      "pitch": "Turn a Kannada-medium textbook PDF into embosser-ready Bharati Braille, so a blind student gets the book the same week as the rest of the class.",
+      "hard": "Kannada OCR on scanned pages, conjunct consonants, maths and diagrams, and a check by someone who actually reads Braille.",
+      "start": [{"label": "liblouis (open-source braille translator)", "url": "https://github.com/liblouis/liblouis"}]
+    },
+    {
+      "id": "metro-walkability",
+      "title": "Which Namma Metro stations can you actually walk to?",
+      "q": "metro walkability",
+      "for": "CSE / Civil",
+      "pitch": "Score the 800 metres around every station for footpaths, crossings and dead ends, then set that against how many people use the station each hour.",
+      "hard": "Map data has holes, so you will have to audit a few stations on foot and say how far the score can be trusted.",
+      "start": [{"label": "Hourly station-wise ridership", "url": "https://github.com/Vonter/bmrcl-ridership-hourly"}, {"label": "OpenStreetMap", "url": "https://www.openstreetmap.org"}]
+    },
+    {
+      "id": "bmtc-headway",
+      "title": "Why three buses come together and then none for 40 minutes",
+      "q": "headway analysis",
+      "for": "CSE / ISE",
+      "pitch": "Find the BMTC routes where the timetable itself guarantees bunching, and propose a schedule that fixes the gaps without adding a single bus.",
+      "hard": "Shared corridors, depot constraints, and proving your schedule is better with a simulation instead of a hunch.",
+      "start": [{"label": "Unofficial BMTC GTFS feed", "url": "https://github.com/Vonter/bmtc-gtfs"}, {"label": "Earlier analysis of Bangalore transit data", "url": "https://github.com/geohacker/bmtc"}]
+    },
+    {
+      "id": "lake-watch",
+      "title": "A month-by-month record of every Bengaluru lake",
+      "q": "lake encroachment",
+      "for": "CSE / ECE / Civil",
+      "pitch": "Measure each lake's water spread from free satellite images going back years, and flag the ones that are shrinking or have buildings on the lake bed.",
+      "hard": "Clouds in the monsoon, weed cover that looks like land, and validating against lakes you can visit.",
+      "start": [{"label": "Municipal boundaries (DataMeet)", "url": "https://github.com/datameet/Municipal_Spatial_Data"}, {"label": "Building footprints from satellite imagery", "url": "https://github.com/microsoft/GlobalMLBuildingFootprints"}]
+    },
+    {
+      "id": "indian-address-parser",
+      "title": "A parser for addresses the way Indians write them",
+      "q": "indian address parser",
+      "for": "CSE / ISE",
+      "pitch": "Turn '2nd floor, opp. SBI ATM, near Ganesha temple, 4th cross, Malleshwaram' into structured fields and a point on the map.",
+      "hard": "Landmarks instead of house numbers, three spellings for every locality, and languages mixed in one line. General-purpose parsers do badly here; measure how badly, then beat them.",
+      "start": [{"label": "libpostal (the baseline to beat)", "url": "https://github.com/openvenues/libpostal"}, {"label": "OpenStreetMap", "url": "https://www.openstreetmap.org"}]
+    },
+    {
+      "id": "judgment-citations",
+      "title": "Judgments that are still cited after being overruled",
+      "q": "judgment citation",
+      "for": "CSE / ISE",
+      "pitch": "Build the citation graph of Supreme Court judgments and find the ones lawyers keep citing although a later bench overruled them.",
+      "hard": "Citation formats changed over 70 years, and 'overruled' is a legal judgement call that needs careful labelling of a sample.",
+      "start": [{"label": "Supreme Court judgments (open dataset)", "url": "https://github.com/vanga/indian-supreme-court-judgments"}, {"label": "High Court judgments (open dataset)", "url": "https://github.com/vanga/indian-high-court-judgments"}]
+    },
+    {
+      "id": "kanglish-search",
+      "title": "Search that understands Kanglish",
+      "q": "kanglish",
+      "for": "CSE / ISE",
+      "pitch": "A search box where 'oota aytha', 'oota aitha' and the same words in Kannada script all find the same thing.",
+      "hard": "Nobody spells romanised Kannada the same way twice. You need a transliteration model, a fuzzy index, and a test set you wrote by asking your friends to type.",
+      "start": [{"label": "Dakshina dataset (romanised and native-script text)", "url": "https://github.com/google-research-datasets/dakshina"}, {"label": "IndicXlit transliteration models", "url": "https://github.com/AI4Bharat/IndicXlit"}]
+    },
+    {
+      "id": "sms-ledger",
+      "title": "Bank SMS to a household ledger, entirely on the phone",
+      "q": "sms expense parser",
+      "for": "CSE / ISE",
+      "pitch": "Read Indian bank and UPI messages on the device and build a ledger from them. Nothing is uploaded, ever.",
+      "hard": "Every bank words its messages differently and changes them without notice. Publish the grammar and an anonymised test corpus; that corpus is the contribution.",
+      "start": [{"label": "Your own inbox, and your family's with their permission", "url": ""}]
+    },
+    {
+      "id": "navic-sdr",
+      "title": "Receive India's own navigation satellites with a cheap radio",
+      "q": "navic receiver",
+      "for": "ECE / Telecom",
+      "pitch": "Acquire and track NavIC signals with a low-cost software-defined radio and get a position fix out of it.",
+      "hard": "Weak signals, antenna and front-end choices, acquisition and tracking loops. The signal specification is public; the working student receivers can be counted on one hand.",
+      "start": [{"label": "GNSS-SDR (open-source software receiver)", "url": "https://github.com/gnss-sdr/gnss-sdr"}]
+    },
+    {
+      "id": "underpass-flood",
+      "title": "Which underpass floods after how much rain",
+      "q": "underpass flood",
+      "for": "CSE / Civil",
+      "pitch": "Combine rainfall grids, ground elevation and past news reports into a ward-level warning: at 40 mm in an hour, avoid these six underpasses.",
+      "hard": "Getting ground truth. You will be building the list of past flooding events yourself, which is exactly why nobody has done it.",
+      "start": [{"label": "imdlib (IMD gridded rainfall in Python)", "url": "https://github.com/iamsaswata/imdlib"}, {"label": "Ward boundaries (DataMeet)", "url": "https://github.com/datameet/Municipal_Spatial_Data"}]
+    },
+    {
+      "id": "question-paper-map",
+      "title": "What your university actually asks",
+      "q": "vtu question paper",
+      "for": "Any branch",
+      "pitch": "Parse ten years of past papers for one branch, map every question to a syllabus module, and show which modules carry the marks.",
+      "hard": "Scanned PDFs, questions split across sub-parts, and matching a question to a syllabus line without it being a guess.",
+      "start": [{"label": "Your department library's past papers", "url": ""}]
+    },
+    {
+      "id": "kannada-spell",
+      "title": "A Kannada spell-checker that understands suffixes",
+      "q": "kannada spell checker",
+      "for": "CSE / ISE",
+      "pitch": "Kannada glues suffixes onto roots, so one word has hundreds of valid forms and a word-list checker flags most of them. Build one that knows the grammar.",
+      "hard": "Morphology and sandhi rules, and an evaluation on real text typed by real people.",
+      "start": [{"label": "Dakshina dataset (Kannada text and lexicon)", "url": "https://github.com/google-research-datasets/dakshina"}]
+    },
+    {
+      "id": "pothole-accelerometer",
+      "title": "A pothole map from the phone in your pocket",
+      "q": "pothole accelerometer",
+      "for": "CSE / ECE",
+      "pitch": "Log the accelerometer and GPS on a two-wheeler, separate potholes from speed breakers and bad riding, and publish a street-level map of one ward.",
+      "hard": "Every phone, mount and suspension gives a different signal. You need labelled rides and a method that survives a different bike.",
+      "start": [{"label": "A phone, a scooter and a friend to label the rides", "url": ""}]
+    }
+  ]
+}

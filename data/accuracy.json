@@ -1,0 +1,162 @@
+{
+ "checkedAt": "2026-12-03T13:48:29.233Z",
+ "thresholds": {
+  "copy": 0.55,
+  "partial": 0.32,
+  "minHits": 6,
+  "extended": 2,
+  "extendedBy": 15
+ },
+ "note": "File-structure test only, names hidden. Positives are recently updated repos carrying a course project name, never the reference repos or their owners; some are empty shells or independent builds, so 100% is not expected. Negatives are repos found by unrelated searches (e-commerce, dashboards, ML notebooks, framework names), held out from weighting. \"builtOn\" means the layout matched but the repo has several times the code of a typical copy.",
+ "positives": {
+  "n": 388,
+  "copy": 266,
+  "builtOn": 4,
+  "partial": 27,
+  "otherProject": 0
+ },
+ "negatives": {
+  "n": 371,
+  "copy": 0,
+  "builtOn": 1,
+  "partial": 0
+ },
+ "perProject": [
+  {
+   "id": "studynotion",
+   "n": 24,
+   "copy": 20,
+   "builtOn": 0,
+   "partial": 0,
+   "other": 0
+  },
+  {
+   "id": "netflix-gpt",
+   "n": 24,
+   "copy": 12,
+   "builtOn": 0,
+   "partial": 3,
+   "other": 0
+  },
+  {
+   "id": "namaste-food",
+   "n": 16,
+   "copy": 4,
+   "builtOn": 0,
+   "partial": 6,
+   "other": 0
+  },
+  {
+   "id": "wanderlust",
+   "n": 24,
+   "copy": 23,
+   "builtOn": 0,
+   "partial": 0,
+   "other": 0
+  },
+  {
+   "id": "zerodha-clone",
+   "n": 24,
+   "copy": 17,
+   "builtOn": 0,
+   "partial": 1,
+   "other": 0
+  },
+  {
+   "id": "get-me-a-chai",
+   "n": 24,
+   "copy": 19,
+   "builtOn": 0,
+   "partial": 0,
+   "other": 0
+  },
+  {
+   "id": "megablog",
+   "n": 24,
+   "copy": 22,
+   "builtOn": 0,
+   "partial": 0,
+   "other": 0
+  },
+  {
+   "id": "prescripto",
+   "n": 24,
+   "copy": 13,
+   "builtOn": 1,
+   "partial": 0,
+   "other": 0
+  },
+  {
+   "id": "forever",
+   "n": 24,
+   "copy": 20,
+   "builtOn": 0,
+   "partial": 0,
+   "other": 0
+  },
+  {
+   "id": "imagify",
+   "n": 24,
+   "copy": 17,
+   "builtOn": 2,
+   "partial": 0,
+   "other": 0
+  },
+  {
+   "id": "talk-a-tive",
+   "n": 24,
+   "copy": 14,
+   "builtOn": 0,
+   "partial": 3,
+   "other": 0
+  },
+  {
+   "id": "mern-estate",
+   "n": 24,
+   "copy": 14,
+   "builtOn": 0,
+   "partial": 5,
+   "other": 0
+  },
+  {
+   "id": "promptopia",
+   "n": 24,
+   "copy": 23,
+   "builtOn": 0,
+   "partial": 0,
+   "other": 0
+  },
+  {
+   "id": "sociopedia",
+   "n": 24,
+   "copy": 17,
+   "builtOn": 0,
+   "partial": 3,
+   "other": 0
+  },
+  {
+   "id": "chicken-disease",
+   "n": 24,
+   "copy": 17,
+   "builtOn": 0,
+   "partial": 2,
+   "other": 0
+  },
+  {
+   "id": "text-summarizer-project",
+   "n": 17,
+   "copy": 7,
+   "builtOn": 0,
+   "partial": 4,
+   "other": 0
+  },
+  {
+   "id": "sports-celebrity",
+   "n": 19,
+   "copy": 7,
+   "builtOn": 1,
+   "partial": 0,
+   "other": 0
+  }
+ ]
+}

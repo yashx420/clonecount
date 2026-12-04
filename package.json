@@ -1,0 +1,17 @@
+{
+  "name": "clonecount",
+  "version": "1.0.0",
+  "description": "Paste a GitHub username. See how many times each project on it has already been built.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/selftest.mjs",
+    "refresh": "node scripts/refresh.mjs --counts",
+    "refresh:all": "node scripts/refresh.mjs --all && node scripts/check.mjs && node scripts/specimen.mjs",
+    "check": "node scripts/check.mjs",
+    "bundle": "node scripts/bundle.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

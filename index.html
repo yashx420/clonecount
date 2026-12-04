@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CloneCount</title>
+<meta name="description" content="Paste a GitHub username. See how many times each project on it has already been built, and what to change so it stops being a copy.">
+<meta property="og:title" content="CloneCount: get your GitHub photocopied">
+<meta property="og:description" content="How many times has your final-year project already been built? Paste a GitHub username and get the bill.">
+<meta property="og:type" content="website">
+<!-- __SITE__ is replaced with the site's address when the Pages workflow deploys. -->
+<meta property="og:image" content="__SITE__/og.png">
+<meta property="og:url" content="__SITE__/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c6a4d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@700&family=Anek+Kannada:wght@700&family=Anek+Latin:wdth,wght@75..125,400..800&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Doto:wght@500..900&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<!--page-->
+<a class="skip" href="#username">Skip to the counter</a>
+
+<header class="sign">
+  <div class="sign__board">
+    <i class="bolt bolt--tl" aria-hidden="true"></i><i class="bolt bolt--tr" aria-hidden="true"></i>
+    <div class="sign__roundel sign__roundel--l" aria-hidden="true"><b>&#8377;0</b><span>per copy</span></div>
+    <div class="sign__mid">
+      <p class="sign__scripts"><span lang="kn">ನಕಲು</span><i aria-hidden="true">&#9679;</i><span>COPY</span><i aria-hidden="true">&#9679;</i><span lang="hi">नकल</span></p>
+      <h1 class="sign__name">CloneCount</h1>
+      <p class="sign__tag"><span>Copies counted while you wait</span></p>
+    </div>
+    <div class="sign__roundel sign__roundel--r" aria-hidden="true"><b>No</b><span>login</span></div>
+    <p class="sign__strip">Photocopy <i aria-hidden="true">&#9670;</i> Printout <i aria-hidden="true">&#9670;</i> Spiral binding <i aria-hidden="true">&#9670;</i> Project reports <i aria-hidden="true">&#9670;</i> Lamination</p>
+  </div>
+  <nav class="tags" aria-label="Sections">
+    <a href="#rate">Rate card</a>
+    <a href="#ideas">Blank paper</a>
+    <a href="#fine">Fine print</a>
+  </nav>
+</header>
+
+<main>
+  <section class="counter" aria-labelledby="pitch">
+    <div class="copier" id="copier">
+      <div class="copier__lid" aria-hidden="true"><span>Model CC-2026</span><span>A4 &middot; 0 paise a copy</span></div>
+      <div class="copier__glass" aria-hidden="true">
+        <div class="copier__light"></div>
+        <p class="copier__feed" id="feed">PLACE USERNAME FACE DOWN</p>
+      </div>
+      <form class="copier__panel" id="scan-form" autocomplete="off" novalidate>
+        <div class="lcd">
+          <label for="username">GitHub username</label>
+          <div class="lcd__field">
+            <span aria-hidden="true">github.com/</span>
+            <input id="username" name="username" type="text" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="your-username" maxlength="80" enterkeyhint="go">
+          </div>
+        </div>
+        <div class="readout">
+          <span class="readout__label" id="copies-label">Copies in circulation</span>
+          <div class="readout__window" id="copies" aria-labelledby="copies-label"></div>
+        </div>
+        <div class="keys">
+          <button class="key key--clear" type="reset" aria-label="Clear">C</button>
+          <button class="key key--start" type="submit">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5 21.5 12 12 21.5 2.5 12Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 7v10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+            <span>Start</span>
+          </button>
+        </div>
+        <ul class="leds" aria-hidden="true">
+          <li data-led="ready" class="is-on">Ready</li>
+          <li data-led="scan">Scanning</li>
+          <li data-led="jam">Paper jam</li>
+        </ul>
+      </form>
+      <p class="copier__status" id="status" role="status" aria-live="polite">Warming up ...</p>
+      <p class="copier__allowance" id="allowance"></p>
+    </div>
+
+    <div class="note">
+      <i class="pin" aria-hidden="true"></i>
+      <h2 id="pitch">Get your GitHub photocopied.</h2>
+      <p>Type a username. Every public project on it is checked against the ones everybody builds: course capstones, final-year staples, the Netflix clone. You get a bill.</p>
+      <ol>
+        <li><b>Name check</b> against <span data-fact="projects">200</span> projects that get rebuilt every semester, each with a count of the copies on GitHub.</li>
+        <li><b>File check</b> that recognises a StudyNotion even after it has been renamed LearnSphere.</li>
+        <li><b>A fix list</b> for every match, and a stamp for the work that is yours.</li>
+      </ol>
+      <p class="note__small">Free. No login. It runs in your browser and uploads nothing.</p>
+    </div>
+  </section>
+
+  <section class="result" id="result" aria-label="The bill">
+    <p class="result__lead" id="result-lead"></p>
+    <div class="slot" aria-hidden="true"><span>Bills print here</span></div>
+    <div id="result-body"></div>
+    <div class="actions" id="actions" hidden>
+      <button class="btn" id="save-bill" type="button">Save the bill as an image</button>
+      <a class="btn" id="share-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet">Post it on X</a>
+      <button class="btn" id="copy-link" type="button">Copy link</button>
+      <button class="btn btn--ghost" id="rescan" type="button">Count again</button>
+    </div>
+  </section>
+
+  <section class="rate" id="rate" aria-labelledby="rate-h">
+    <div class="rate__card">
+      <i class="rate__hole" aria-hidden="true"></i>
+      <header class="rate__head">
+        <h2 id="rate-h">Rate card</h2>
+        <p>Most photocopied projects, by copies in circulation</p>
+      </header>
+      <form class="enquiry" id="enquiry">
+        <label for="enquiry-q">Planning a project? Check the name before you start.</label>
+        <div class="enquiry__row">
+          <input id="enquiry-q" name="q" type="text" placeholder="crop disease detection" maxlength="80" autocapitalize="none" spellcheck="false">
+          <button class="btn btn--ink" type="submit">Check</button>
+        </div>
+        <div class="enquiry__out" id="enquiry-out" aria-live="polite"></div>
+      </form>
+      <div class="rate__lists" id="rate-lists"></div>
+      <p class="rate__when" id="rate-when"></p>
+    </div>
+  </section>
+
+  <section class="blank" id="ideas" aria-labelledby="ideas-h">
+    <header class="blank__head">
+      <h2 id="ideas-h">Blank paper</h2>
+      <p>Projects almost nobody has built. Each one has public data to start from and a count you can check yourself. Take a sheet.</p>
+    </header>
+    <div class="blank__list" id="idea-list"></div>
+  </section>
+
+  <section class="fine" id="fine" aria-labelledby="fine-h">
+    <h2 id="fine-h">Fine print</h2>
+    <div class="fine__cols">
+      <div>
+        <h3>How the counting works</h3>
+        <p><b>Names.</b> Every repo name is compared with a hand-written list of <span data-fact="projects">200</span> projects that get rebuilt constantly. The number beside each is how many public GitHub repos carry that name; it is recounted every week.</p>
+        <p><b>Files.</b> For <span data-fact="signatures">30</span> course projects we keep the file names that most copies share. File names only, never contents. If your repo has most of them, it is that project, whatever you called it.</p>
+        <p><b>Datasets.</b> Stock files such as <code>tmdb_5000_movies.csv</code> give a tutorial away on their own.</p>
+        <p><b>Everything else</b> gets a live name search, and a repo that matches nothing can claim the stamp.</p>
+      </div>
+      <div>
+        <h3>What it cannot tell you</h3>
+        <p>It reads the names of repos and files, not your code. A match means the idea and the layout are common. It does not mean you cheated, and a clean bill does not mean the work is good.</p>
+        <p id="accuracy-line">The file test is checked against repos it has never seen each time the signatures are rebuilt.</p>
+        <p>Counts are worldwide and rough: a name search includes half-finished attempts and unrelated repos that happen to share the words.</p>
+        <p>The courses named here are worth taking. The trouble starts when the course project is the only project.</p>
+      </div>
+      <div>
+        <h3>Your data, and GitHub's limits</h3>
+        <p>There is no server, no login and no AI model. Your browser asks GitHub and jsDelivr for public data, and the last bill is remembered in this browser only.</p>
+        <p>Without a token GitHub allows one network 10 searches a minute and 60 other requests an hour. On hostel Wi-Fi those go quickly. If the machine jams, wait a minute, or give it a token of your own (no permissions needed):</p>
+        <form class="token" id="token-form">
+          <label for="token">GitHub token, kept for this tab only</label>
+          <div class="token__row">
+            <input id="token" name="token" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+            <button class="btn btn--ghost" type="submit">Use</button>
+            <button class="btn btn--ghost" type="button" id="token-forget">Forget</button>
+          </div>
+          <p class="token__state" id="token-state" aria-live="polite">No token in use.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot__thanks">Thank you. Visit again.</p>
+  <p>CloneCount is not affiliated with GitHub or with any course or creator named on this page. Counts come from GitHub's public search. Free and open source under the MIT licence.</p>
+</footer>
+<!--/page-->
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

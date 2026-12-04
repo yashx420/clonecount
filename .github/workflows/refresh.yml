@@ -1,0 +1,104 @@
+# Recounts the names every week and rebuilds the file signatures every month,
+# commits the new data files and publishes the site again. Costs nothing: it uses the
+# token GitHub gives every workflow run, and only public APIs.
+name: Refresh data
+
+on:
+  schedule:
+    - cron: '17 21 * * 6'   # weekly: Sunday 02:47 IST, counts only
+    - cron: '43 20 1 * *'   # monthly: 02:13 IST on the 2nd, counts and file signatures
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to refresh
+        type: choice
+        default: counts
+        options: [counts, fingerprints, all]
+
+permissions:
+  contents: read
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Decide what to refresh
+        id: what
+        env:
+          EVENT: ${{ github.event_name }}
+          SCHEDULE: ${{ github.event.schedule }}
+          CHOICE: ${{ inputs.what }}
+        run: |
+          if [ "$EVENT" = "workflow_dispatch" ]; then mode="$CHOICE"
+          elif [ "$SCHEDULE" = "43 20 1 * *" ]; then mode="all"
+          else mode="counts"; fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Count names
+        if: steps.what.outputs.mode != 'fingerprints'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/refresh.mjs --counts
+
+      - name: Rebuild file signatures
+        if: steps.what.outputs.mode != 'counts'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/refresh.mjs --fingerprints
+          # Refuses to go on if the new signatures flag unrelated repos or stop recognising copies.
+          node scripts/check.mjs --strict
+          node scripts/specimen.mjs
+
+      - name: Self-test
+        run: node scripts/selftest.mjs
+
+      - name: Commit the new data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data badge.svg
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+          else
+            git commit -m "Refresh data ($(date -u +%F))"
+            git push
+          fi
+
+  # A push made by a workflow does not start other workflows, so publish from here.
+  deploy:
+    needs: refresh
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Point the link-preview tags at this site
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+        run: sed -i "s#__SITE__#${SITE}#g" index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
