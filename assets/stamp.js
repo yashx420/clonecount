@@ -228,7 +228,11 @@ export async function drawShareImage(bill) {
   ctx.font = "700 21px 'Courier Prime', 'Courier New', monospace"; ctx.fillStyle = '#4b4f55';
   ctx.textAlign = 'left'; ctx.fillText('PARTICULARS', L, y); ctx.textAlign = 'right'; ctx.fillText('COPIES', R, y); y += 42;
 
-  const shown = bill.items.slice(0, 6);
+  // Show as many lines as leave room for the four total rows above the footer.
+  const lastRule = py + ph - 250;
+  let fits = Math.min(6, bill.items.length);
+  while (fits > 1 && y + fits * 70 + (fits < bill.items.length ? 36 : 0) > lastRule) fits--;
+  const shown = bill.items.slice(0, fits);
   for (const it of shown) {
     ctx.fillStyle = '#17191c'; ctx.textAlign = 'right'; ctx.font = "700 29px 'Courier Prime', 'Courier New', monospace";
     const qty = it.qty; const qw = ctx.measureText(qty).width;

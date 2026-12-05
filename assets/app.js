@@ -91,7 +91,8 @@ function setCopies(target, instant = false) {
   const mine = ++setCopies.token;
   const tick = (now) => {
     if (mine !== setCopies.token) return;
-    const t = Math.min(1, (now - start) / dur);
+    // A frame's timestamp can fall just before `start`; without the floor the readout dips below zero.
+    const t = Math.min(1, Math.max(0, (now - start) / dur));
     app.shownCopies = Math.round(from + (target - from) * (1 - (1 - t) ** 3));
     node.innerHTML = sevenSegment(app.shownCopies);
     if (t < 1) requestAnimationFrame(tick);
